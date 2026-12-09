@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Black Forge Bison — studio de jeux mobiles</title><meta name="claude:search" content="Site du studio de jeux mobiles Black Forge Bison : présentation du studio, de ses jeux et pages de confidentialité et conditions de chaque jeu. Thème sombre de forge, logo de bison doré, bannières peintes des jeux."><meta name="description" content="Black Forge Bison crée des jeux mobiles : Hordes, Tour sans fin, Le Zoo et Profondeurs.">
+<meta property="og:title" content="Black Forge Bison — studio de jeux mobiles"><meta property="og:description" content="Black Forge Bison crée des jeux mobiles : Hordes, Tour sans fin, Le Zoo et Profondeurs."><meta property="og:image" content="img/partage.jpg">
+<meta name="theme-color" content="#0e0907"><link rel="icon" href="favicon.png"><link rel="apple-touch-icon" href="apple-touch-icon.png">
+<style>@font-face{font-family:Cinzel;font-weight:700;font-display:swap;src:url(fonts/cinzel-700.woff2) format("woff2")}
+@font-face{font-family:Cinzel;font-weight:900;font-display:swap;src:url(fonts/cinzel-900.woff2) format("woff2")}
+@font-face{font-family:"Alegreya Sans";font-weight:400;font-display:swap;src:url(fonts/alegreya-sans-400.woff2) format("woff2")}
+@font-face{font-family:"Alegreya Sans";font-weight:700;font-display:swap;src:url(fonts/alegreya-sans-700.woff2) format("woff2")}
+:root{--bg:#0e0907;--braise:#ff8a2a;--or:#e3a72c;--creme:#f3e9d6;--gris:#b7a68c;--ligne:#3a2a1e}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--creme);font:400 19px/1.55 "Alegreya Sans",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:var(--braise)}h1,h2,h3{font-family:Cinzel,Georgia,serif;font-weight:700;letter-spacing:.02em;line-height:1.1;margin:0}
+.lang-en [data-l=fr],.lang-fr [data-l=en]{display:none}
+.barre{position:sticky;top:0;z-index:10;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px clamp(14px,4vw,40px);background:rgba(14,9,7,.82);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--ligne)}
+.barre .marque{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--creme);font:700 17px Cinzel,serif;letter-spacing:.06em}.barre .marque img{width:38px;height:38px}
+.barre nav{display:flex;align-items:center;gap:clamp(10px,3vw,26px);font-weight:700;font-size:17px}.barre nav a{color:var(--creme);text-decoration:none}.barre nav a:hover{color:var(--braise)}
+.langue{display:flex;border:1px solid var(--ligne);border-radius:999px;overflow:hidden}.langue button{all:unset;cursor:pointer;padding:5px 11px;font:700 14px "Alegreya Sans",sans-serif;color:var(--gris)}
+.langue button[aria-pressed=true]{background:var(--braise);color:#1a0d05}
+@media(max-width:560px){.barre .marque span,.barre nav .opt{display:none}}
+.heros{position:relative;overflow:hidden;min-height:min(92vh,820px);display:grid;place-items:center;text-align:center;padding:70px 20px 90px;
+ background:radial-gradient(ellipse at 50% 38%,#3a1909 0%,#1a0d07 42%,var(--bg) 78%)}
+.heros:after{content:"";position:absolute;left:0;right:0;bottom:0;height:140px;background:linear-gradient(transparent,var(--bg))}
+.heros .logo{width:min(88vw,640px);height:auto;filter:drop-shadow(0 0 24px rgba(255,106,26,.35));animation:lueur 3.2s ease-in-out infinite}
+@keyframes lueur{50%{filter:drop-shadow(0 0 42px rgba(255,138,42,.6))}}
+.heros p.accroche{max-width:640px;margin:34px auto 0;font-size:clamp(20px,2.6vw,25px);color:var(--creme)}
+.heros .lieu{margin-top:10px;color:var(--gris);font-size:17px;letter-spacing:.12em;text-transform:uppercase}
+.cta{display:inline-block;margin-top:34px;padding:15px 30px;border-radius:14px;text-decoration:none;font:700 18px Cinzel,serif;letter-spacing:.05em;color:#1a0d05;
+ background:linear-gradient(180deg,#ffc35a,#ff8a2a 55%,#d4570f);box-shadow:0 6px 0 #7a2c07,0 10px 30px rgba(255,106,26,.35);transition:transform .15s}
+.cta:hover{transform:translateY(-2px)}.cta:active{transform:translateY(3px);box-shadow:0 3px 0 #7a2c07}
+.etincelles i{position:absolute;bottom:-10px;width:5px;height:5px;background:#ffc35a;border-radius:1px;box-shadow:0 0 8px #ff8a2a;opacity:0;animation:monte linear infinite}
+@keyframes monte{0%{opacity:0;transform:translateY(0) rotate(45deg)}12%{opacity:1}100%{opacity:0;transform:translate(var(--dx),-80vh) rotate(225deg)}}
+@media(prefers-reduced-motion:reduce){.etincelles{display:none}.heros .logo{animation:none}}
+section.bloc{max-width:1180px;margin:0 auto;padding:30px clamp(16px,4vw,40px) 60px}
+.titre-sec{display:flex;align-items:center;gap:16px;margin-bottom:30px}.titre-sec h2{font-size:clamp(28px,4vw,40px)}
+.titre-sec:after{content:"";flex:1;height:2px;background:linear-gradient(90deg,var(--or),transparent)}
+.titre-sec b{color:var(--braise);font-size:20px}
+.jeux{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,500px),1fr));gap:28px}
+.jeu{display:flex;flex-direction:column;position:relative;border-radius:22px;overflow:hidden;background:var(--fond);border:2px solid color-mix(in srgb,var(--acc) 45%,transparent);
+ box-shadow:0 18px 40px rgba(0,0,0,.55);transition:transform .25s,box-shadow .25s}
+.jeu:hover{transform:translateY(-4px);box-shadow:0 24px 50px rgba(0,0,0,.6),0 0 30px color-mix(in srgb,var(--acc) 25%,transparent)}
+.jeu .ban{position:relative;aspect-ratio:1024/500;overflow:hidden}.jeu .ban img{width:100%;height:100%;object-fit:cover;object-position:var(--pos);display:block;transition:transform .6s}
+.jeu:hover .ban img{transform:scale(1.04)}
+.jeu .ban:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 45%,var(--fond) 100%)}
+.jeu .corps{flex:1;display:flex;flex-direction:column;position:relative;padding:0 24px 24px;margin-top:-52px;z-index:1}
+.jeu .tete{display:flex;align-items:flex-end;gap:16px}
+.jeu .ico{width:96px;height:96px;border-radius:22px;border:3px solid var(--acc);box-shadow:0 8px 20px rgba(0,0,0,.6);flex:none;background:#000}
+.jeu h3{font-size:clamp(25px,3vw,31px);color:var(--acc);text-shadow:0 2px 10px rgba(0,0,0,.8)}
+.jeu .tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}.jeu .tags span{font-size:15px;font-weight:700;padding:3px 11px;border-radius:999px;background:rgba(0,0,0,.45);border:1px solid color-mix(in srgb,var(--acc) 50%,transparent);color:var(--creme)}
+.jeu p{margin:16px 0 18px;font-size:20px}
+@media(max-width:560px){.jeu .ico{width:80px;height:80px;border-radius:18px}.jeu .corps{padding:0 18px 20px}}
+.jeu .pied{margin-top:auto!important;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 18px;margin-top:18px;padding-top:14px;border-top:1px solid rgba(255,255,255,.1)}
+.jeu .bientot{font-weight:700;color:var(--acc);font-size:16px;letter-spacing:.03em}
+.jeu .liens{display:flex;gap:16px;font-size:16px}.jeu .liens a{color:var(--gris)}.jeu .liens a:hover{color:var(--acc)}
+.aussi{display:flex;align-items:center;gap:18px;margin-top:28px;padding:18px 22px;border-radius:18px;border:1px solid var(--ligne);background:linear-gradient(90deg,#1c120c,transparent)}
+.aussi{flex-wrap:wrap}.aussi img{width:64px;height:64px;border-radius:16px}.aussi b{font:700 21px Cinzel,serif;color:var(--or)}.aussi div{flex:1;min-width:200px}.aussi small{display:block;color:var(--gris);font-size:17px}
+.valeurs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:22px}
+.valeur{padding:24px;border-radius:18px;background:linear-gradient(160deg,#20140d,#120b08);border:1px solid var(--ligne)}
+.valeur h3{font-size:21px;color:var(--or);display:flex;align-items:center;gap:10px}.valeur h3:before{content:"";width:10px;height:10px;background:var(--braise);transform:rotate(45deg);box-shadow:0 0 10px var(--braise);flex:none}
+.valeur p{margin:10px 0 0;color:#e2d5bf}
+.contact{text-align:center;padding:50px 20px 70px;max-width:760px;margin:0 auto}.contact p{color:#e2d5bf;font-size:20px}
+.contact .mail{display:inline-block;margin-top:16px;padding:14px 26px;border-radius:14px;border:2px solid var(--braise);color:var(--creme);text-decoration:none;font-weight:700;font-size:20px;word-break:break-all}
+.contact .mail:hover{background:rgba(255,138,42,.12)}
+footer{border-top:1px solid var(--ligne);padding:26px 20px 34px;text-align:center;color:var(--gris);font-size:16px}footer img{width:44px;opacity:.85;display:block;margin:0 auto 10px}
+footer a{color:var(--gris)}</style></head>
+<body class="lang-fr">
+<header class="barre"><a class="marque" href="#"><img src="img/bfb-embleme.webp" alt="" width="38" height="38"><span>Black Forge Bison</span></a>
+ <nav><a href="#jeux"><span data-l="fr">Nos jeux</span><span data-l="en">Our games</span></a><a class="opt" href="#studio"><span data-l="fr">Le studio</span><span data-l="en">The studio</span></a><a class="opt" href="#contact">Contact</a>
+  <div class="langue" role="group" aria-label="Langue / Language"><button data-choix="fr" aria-pressed="true">FR</button><button data-choix="en" aria-pressed="false">EN</button></div></nav></header>
+<main>
+<section class="heros"><div class="etincelles" aria-hidden="true"><i style="left:0%;--dx:-60px;animation-duration:5s;animation-delay:0.0s"></i><i style="left:37%;--dx:-7px;animation-duration:6s;animation-delay:1.3s"></i><i style="left:74%;--dx:46px;animation-duration:7s;animation-delay:2.6s"></i><i style="left:11%;--dx:-21px;animation-duration:8s;animation-delay:3.9s"></i><i style="left:48%;--dx:32px;animation-duration:9s;animation-delay:5.2s"></i><i style="left:85%;--dx:-35px;animation-duration:10s;animation-delay:0.5s"></i><i style="left:22%;--dx:18px;animation-duration:5s;animation-delay:1.8s"></i><i style="left:59%;--dx:-49px;animation-duration:6s;animation-delay:3.1s"></i><i style="left:96%;--dx:4px;animation-duration:7s;animation-delay:4.4s"></i><i style="left:33%;--dx:57px;animation-duration:8s;animation-delay:5.7s"></i><i style="left:70%;--dx:-10px;animation-duration:9s;animation-delay:1.0s"></i><i style="left:7%;--dx:43px;animation-duration:10s;animation-delay:2.3s"></i><i style="left:44%;--dx:-24px;animation-duration:5s;animation-delay:3.6s"></i><i style="left:81%;--dx:29px;animation-duration:6s;animation-delay:4.9s"></i><i style="left:18%;--dx:-38px;animation-duration:7s;animation-delay:0.2s"></i><i style="left:55%;--dx:15px;animation-duration:8s;animation-delay:1.5s"></i><i style="left:92%;--dx:-52px;animation-duration:9s;animation-delay:2.8s"></i><i style="left:29%;--dx:1px;animation-duration:10s;animation-delay:4.1s"></i><i style="left:66%;--dx:54px;animation-duration:5s;animation-delay:5.4s"></i><i style="left:3%;--dx:-13px;animation-duration:6s;animation-delay:0.7s"></i><i style="left:40%;--dx:40px;animation-duration:7s;animation-delay:2.0s"></i><i style="left:77%;--dx:-27px;animation-duration:8s;animation-delay:3.3s"></i></div>
+ <div style="position:relative;z-index:1"><h1 style="margin:0"><img class="logo" src="img/bfb-logo.webp" alt="Black Forge Bison Studio" width="1100" height="501"></h1>
+  <p class="accroche"><span data-l="fr">Un studio indépendant qui forge des jeux pour téléphone&nbsp;: des parties de deux minutes jusqu'aux mondes où l'on revient chaque jour.</span><span data-l="en">An independent studio forging games for your phone: from two-minute runs to worlds you come back to every day.</span></p>
+  <div class="lieu">Vancouver · <span data-l="fr">Colombie-Britannique</span><span data-l="en">British Columbia</span> · Canada</div>
+  <a class="cta" href="#jeux"><span data-l="fr">Voir nos jeux</span><span data-l="en">See our games</span></a></div></section>
+
+<section class="bloc" id="jeux"><div class="titre-sec"><h2><span data-l="fr">Nos jeux</span><span data-l="en">Our games</span></h2></div>
+ <div class="jeux">
+<article class="jeu" id="hordes" style="--acc:#ffd35c;--fond:#0d120c;--pos:60% 40%">
+ <div class="ban"><img src="img/hordes-banniere.webp" alt="" width="1024" height="500" loading="lazy"></div>
+ <div class="corps">
+  <div class="tete"><img class="ico" src="img/hordes-icone.webp" alt="Hordes" width="96" height="96" loading="lazy">
+   <div><h3><span data-l="fr">Hordes</span><span data-l="en">Hordes</span></h3><div class="tags"><span><span data-l="fr">Moyen · 10 min</span><span data-l="en">Medium · 10 min</span></span><span><span data-l="fr">Action, survie</span><span data-l="en">Action, survival</span></span></div></div></div>
+  <p><span data-l="fr">Survis aux hordes, abats les boss et libère les régions maudites.</span><span data-l="en">Survive the hordes, slay the bosses and free the cursed lands.</span></p>
+  <div class="pied"><span class="bientot"><span data-l="fr">Bientôt sur l'App Store et Google Play</span><span data-l="en">Coming soon to the App Store and Google Play</span></span>
+   <span class="liens"><a href="hordes/confidentialite.html"><span data-l="fr">Confidentialité</span><span data-l="en">Privacy</span></a><a href="hordes/conditions.html"><span data-l="fr">Conditions</span><span data-l="en">Terms</span></a></span></div>
+ </div>
+</article>
+<article class="jeu" id="tour-sans-fin" style="--acc:#c99bff;--fond:#0c0a10;--pos:30% 40%">
+ <div class="ban"><img src="img/tour-sans-fin-banniere.webp" alt="" width="1024" height="500" loading="lazy"></div>
+ <div class="corps">
+  <div class="tete"><img class="ico" src="img/tour-sans-fin-icone.webp" alt="Tour sans fin" width="96" height="96" loading="lazy">
+   <div><h3><span data-l="fr">Tour sans fin</span><span data-l="en">Tour sans fin: Endless Tower</span></h3><div class="tags"><span><span data-l="fr">Très court · 1 à 3 min</span><span data-l="en">Very short · 1–3 min</span></span><span><span data-l="fr">Arcade, escalade</span><span data-l="en">Arcade, climbing</span></span></div></div></div>
+  <p><span data-l="fr">Saute de mur en mur et grimpe la tour avant que la brume te rattrape.</span><span data-l="en">Leap from wall to wall and climb the tower before the mist catches you.</span></p>
+  <div class="pied"><span class="bientot"><span data-l="fr">Bientôt sur l'App Store et Google Play</span><span data-l="en">Coming soon to the App Store and Google Play</span></span>
+   <span class="liens"><a href="tour-sans-fin/confidentialite.html"><span data-l="fr">Confidentialité</span><span data-l="en">Privacy</span></a><a href="tour-sans-fin/conditions.html"><span data-l="fr">Conditions</span><span data-l="en">Terms</span></a></span></div>
+ </div>
+</article>
+<article class="jeu" id="zoo" style="--acc:#f2b84b;--fond:#1d2a16;--pos:50% 50%">
+ <div class="ban"><img src="img/zoo-banniere.webp" alt="" width="1024" height="500" loading="lazy"></div>
+ <div class="corps">
+  <div class="tete"><img class="ico" src="img/zoo-icone.webp" alt="Le Zoo" width="96" height="96" loading="lazy">
+   <div><h3><span data-l="fr">Le Zoo</span><span data-l="en">The Zoo</span></h3><div class="tags"><span><span data-l="fr">Long · chaque jour</span><span data-l="en">Long · daily play</span></span><span><span data-l="fr">Construction, animaux</span><span data-l="en">Building, animals</span></span></div></div></div>
+  <p><span data-l="fr">Bâtis ton zoo, pars en expédition et fais naître des bébés animaux rares.</span><span data-l="en">Build your zoo, go on expeditions and raise rare baby animals.</span></p>
+  <div class="pied"><span class="bientot"><span data-l="fr">Bientôt sur l'App Store et Google Play</span><span data-l="en">Coming soon to the App Store and Google Play</span></span>
+   <span class="liens"><a href="zoo/confidentialite.html"><span data-l="fr">Confidentialité</span><span data-l="en">Privacy</span></a><a href="zoo/conditions.html"><span data-l="fr">Conditions</span><span data-l="en">Terms</span></a></span></div>
+ </div>
+</article>
+<article class="jeu" id="profondeurs" style="--acc:#ffb347;--fond:#0b0a12;--pos:70% 45%">
+ <div class="ban"><img src="img/profondeurs-banniere.webp" alt="" width="1024" height="500" loading="lazy"></div>
+ <div class="corps">
+  <div class="tete"><img class="ico" src="img/profondeurs-icone.webp" alt="Profondeurs" width="96" height="96" loading="lazy">
+   <div><h3><span data-l="fr">Profondeurs</span><span data-l="en">Profondeurs</span></h3><div class="tags"><span><span data-l="fr">Long · chaque jour</span><span data-l="en">Long · daily play</span></span><span><span data-l="fr">Jeu de rôle, équipe de héros</span><span data-l="en">Role-playing, hero team</span></span></div></div></div>
+  <p><span data-l="fr">Descends étage par étage dans l'abîme avec ton équipe de héros.</span><span data-l="en">Descend floor by floor into the abyss with your team of heroes.</span></p>
+  <div class="pied"><span class="bientot"><span data-l="fr">Bientôt sur l'App Store et Google Play</span><span data-l="en">Coming soon to the App Store and Google Play</span></span>
+   <span class="liens"><a href="profondeurs/confidentialite.html"><span data-l="fr">Confidentialité</span><span data-l="en">Privacy</span></a><a href="profondeurs/conditions.html"><span data-l="fr">Conditions</span><span data-l="en">Terms</span></a></span></div>
+ </div>
+</article></div>
+ <div class="aussi"><img src="img/ignarok.webp" alt="Ignarok" width="64" height="64"><div><b>Ignarok</b><small><span data-l="fr">Aussi du studio&nbsp;: un jeu de stratégie où l'on bâtit son empire.</span><span data-l="en">Also from the studio: a strategy game where you build your empire.</span></small></div><a href="https://ignarok.com">ignarok.com</a></div>
+</section>
+
+<section class="bloc" id="studio"><div class="titre-sec"><h2><span data-l="fr">Le studio</span><span data-l="en">The studio</span></h2></div>
+ <div class="valeurs">
+  <div class="valeur"><h3><span data-l="fr">Chaque jeu son monde</span><span data-l="en">Every game its own world</span></h3><p><span data-l="fr">Un autre style, une autre façon de jouer et sa propre interface peinte&nbsp;: deux de nos jeux ne se ressemblent jamais.</span><span data-l="en">A different style, a different way to play and its own painted interface: no two of our games look alike.</span></p></div>
+  <div class="valeur"><h3><span data-l="fr">Une vraie progression</span><span data-l="en">Real progression</span></h3><p><span data-l="fr">Même dans un jeu de deux minutes, tu gardes ce que tu gagnes&nbsp;: améliorations, nouveaux mondes, succès et skins.</span><span data-l="en">Even in a two-minute game, you keep what you earn: upgrades, new worlds, achievements and skins.</span></p></div>
+  <div class="valeur"><h3><span data-l="fr">Respect du joueur</span><span data-l="en">Fair to players</span></h3><p><span data-l="fr">Aucune pub pendant une partie, pas de «&nbsp;pay-to-win&nbsp;», et un joueur qui ne paie jamais s'amuse quand même.</span><span data-l="en">No ads during a game, no pay-to-win, and players who never pay still have a great time.</span></p></div>
+ </div></section>
+
+<section class="contact" id="contact"><h2 style="font-size:clamp(28px,4vw,40px)">Contact</h2>
+ <p><span data-l="fr">Une question sur un jeu, un problème ou une idée&nbsp;? Écris-nous, on répond à chaque message.</span><span data-l="en">A question about a game, a problem or an idea? Write to us, we answer every message.</span></p>
+ <a class="mail" href="mailto:blackforgebison@gmail.com">blackforgebison@gmail.com</a></section>
+</main>
+<footer><img src="img/bfb-embleme.webp" alt="" width="44" height="44">© 2026 Black Forge Bison · Vancouver, <span data-l="fr">C.-B.</span><span data-l="en">BC</span>, Canada<br>
+ <span data-l="fr">Jeux pour les 13 ans et plus.</span><span data-l="en">Games for ages 13 and up.</span></footer>
+<script>
+(function(){var b=document.body,k='bfb-langue',l;try{l=localStorage.getItem(k)}catch(e){}
+if(!l)l=(navigator.language||'fr').slice(0,2)==='fr'?'fr':'en';
+function mettre(x){b.className='lang-'+x;document.documentElement.lang=x;document.querySelectorAll('[data-choix]').forEach(function(t){t.setAttribute('aria-pressed',t.dataset.choix===x)});
+document.title=x==='fr'?'Black Forge Bison — studio de jeux mobiles':'Black Forge Bison — mobile game studio';try{localStorage.setItem(k,x)}catch(e){}}
+document.querySelectorAll('[data-choix]').forEach(function(t){t.onclick=function(){mettre(t.dataset.choix)}});mettre(l);})();
+</script></body></html>
