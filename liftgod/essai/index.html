@@ -1,6 +1,5 @@
 <!DOCTYPE html>
-<html lang="fr"><head>
-<meta name="robots" content="noindex,nofollow">
+<html lang="fr"><head><meta name="robots" content="noindex,nofollow">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="icon" type="image/png" href="favicon.png">
 <meta name="apple-mobile-web-app-title" content="Liftgod"><meta charset="utf-8">
@@ -255,6 +254,18 @@ input,select,textarea{background:#0d1116;border-color:#4a596b}
 .serie button{font-size:19px;font-weight:600}.serie button .pt{font-weight:500}.reacts button{font-size:17px;background:#2c3644;border-color:#4a596b}
 .chrono{position:relative;right:auto;bottom:auto;width:auto;height:46px;flex:none;border-radius:0;border:0;border-top:1px solid #2d3744;box-shadow:none;background:#1c222c;display:flex;justify-content:space-between;padding:0 18px;font-size:19px;z-index:1;overflow:hidden}.chrono i{position:absolute;left:0;top:0;bottom:0;background:#245061}.chrono span,.chrono b{position:relative}.chrono b{color:#58d3f5}
 #toast{width:calc(100vw - 32px);max-width:480px;pointer-events:none}
+/* ================= v4 : la base = journal + exploits ================= */
+.pcl{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:6px}.pcl input{font-size:26px;font-weight:700;text-align:center;min-width:0}
+.page-haut{display:flex;align-items:center;gap:10px;margin-bottom:14px}.page-haut .btn{width:52px;font-size:28px;padding:0;flex:none}
+.jour-titre{flex:1;min-height:52px;text-align:center;line-height:1.1}.jour-titre b{display:block;font-size:27px}.jour-titre b::first-letter{text-transform:uppercase}
+.avant{text-align:center;margin-top:10px}
+.cahier{margin-top:22px;border-top:1px solid #36414f}.cl{padding:14px 2px 4px;border-bottom:1px solid #36414f}.cl b{font-size:21px}.cl .faits{padding:8px 0 10px}.cl .faits button{font-size:19px;min-height:44px}
+.vide-page{text-align:center;margin:34px 0;font-size:19px}
+.regl{display:block;margin:22px auto 0;min-height:44px;padding:0 20px;color:#a9b7c4;font-size:17px;text-decoration:underline;text-underline-offset:4px}
+#onglets button{position:relative}#onglets em{position:absolute;top:4px;left:calc(50% + 12px);min-width:22px;height:22px;border-radius:11px;background:#f2c54b;color:#2a1e00;font-style:normal;font-size:15px;font-weight:700;line-height:22px;padding:0 5px}
+.gagne{display:flex;align-items:center;gap:14px;text-align:left}.gagne img{width:92px;height:92px;flex:none}.gagne span,.gagne b{display:block}.gagne b{font-size:23px;line-height:1.1;margin:2px 0}
+.proche img{width:54px;height:54px;flex:none}.proche .barre{margin:7px 0 5px}
+.inter{width:54px;height:32px;border-radius:16px;background:#4a596b;position:relative;flex:none;text-decoration:none}.inter:after{content:'';position:absolute;top:4px;left:4px;width:24px;height:24px;border-radius:50%;background:#fff;transition:left .15s}.inter.on{background:#58d3f5}.inter.on:after{left:26px}
 </style>
 </head><body>
 <!--<bfb>-->
@@ -1440,6 +1451,11 @@ tapis:quad isch/moll fess|course:quad isch/moll fess|velo:quad/isch moll|escalie
   const sauver = () => { try { localStorage.setItem(CLE, JSON.stringify(E)); } catch (e) {} };
   let ST = null; const recalc = () => (ST = G.stats(E, maint()));
 
+  // ------------------------------------------------------------ la base = journal + exploits ; le reste s'allume dans les réglages
+  const MODS = [['prog', 'Programme', 'Importe ton plan ou fais-en créer un. Le journal te dit quoi faire.'], ['force', 'Ma force', 'Ton palier, tes courbes, tes records et ton corps en hologramme.'], ['amis', 'Amis', 'Partage tes records, compare-toi et lance des défis.'], ['plus', 'Options de saisie', 'Effort (RPE), échauffement, disques à mettre sur la barre.'], ['chrono', 'Chrono de repos', 'Un compte à rebours après chaque série.']];
+  const mod = k => !!(E.mods && E.mods[k]);
+  const PR = () => mod('prog') ? E.prog : null;
+
   // ------------------------------------------------------------ unités
   const U = () => (E.calib && E.calib.unite) || 'kg';
   const aff = kg => U() === 'lb' ? kg * G.KG_LB : kg;
@@ -1462,23 +1478,25 @@ tapis:quad isch/moll fess|course:quad isch/moll fess|velo:quad/isch moll|escalie
 
   // ------------------------------------------------------------ navigation
   const ICON = {
-    accueil: '<svg viewBox="0 0 24 24"><path d="M12 3l9 6v12H3V9z"/><path d="M9 21v-7h6v7"/></svg>',
+    accueil: '<svg viewBox="0 0 24 24"><path d="M2 12h20M5 8v8M8 6v12M16 6v12M19 8v8"/></svg>',
     plan: '<svg viewBox="0 0 24 24"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V2.5h6V4M8.5 10l1.5 1.5L12.5 9M8.5 15.5l1.5 1.5 2.5-2.5M14.5 10.5h2M14.5 16h2"/></svg>',
-    seance: '<svg viewBox="0 0 24 24"><path d="M2 12h20M5 8v8M8 6v12M16 6v12M19 8v8"/></svg>',
+    seance: '<svg viewBox="0 0 24 24"><path d="M6 3h12a1 1 0 011 1v16a1 1 0 01-1 1H6zM6 3v18M3.5 7H7M3.5 12H7M3.5 17H7M10.5 8h5M10.5 12h5"/></svg>',
+    exploits: '<svg viewBox="0 0 24 24"><path d="M8 4h8v5a4 4 0 01-8 0zM8 5.5H4.5c0 3 1.2 4.7 3.7 5M16 5.5h3.5c0 3-1.2 4.7-3.7 5M12 13v4M8.5 20.5h7l-1-3.5h-5z"/></svg>',
     progres: '<svg viewBox="0 0 24 24"><path d="M3 20h18"/><path d="M5 16l5-5 4 3 6-7"/></svg>',
     amis: '<svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.8 3.4-6 6.5-6s5.7 2.2 6.5 6"/><circle cx="17" cy="9" r="2.6"/><path d="M16 14c2.8.2 4.8 2.2 5.5 5.5"/></svg>',
     profil: '<svg viewBox="0 0 24 24"><path d="M12 2l2.6 5.6 6 .7-4.5 4.1 1.2 6L12 15.4 6.7 18.4l1.2-6L3.4 8.3l6-.7z"/></svg>'
   };
-  const ONGLETS = [['accueil', 'Accueil'], ['seance', 'Au gym'], ['plan', 'Programme'], ['amis', 'Amis']];
-  const parent = o => ONGLETS.some(x => x[0] === o) ? o : o === 'corps' && corpsRetour === 'seance' ? 'seance' : 'accueil';
+  const ONGLETS = () => [['seance', 'Journal'], ['exploits', 'Exploits'], ...(mod('prog') ? [['plan', 'Programme']] : []), ...(mod('force') ? [['accueil', 'Force']] : []), ...(mod('amis') ? [['amis', 'Amis']] : [])];
+  let dernierOnglet = 'seance', jourVu = 0;
+  const parent = o => ONGLETS().some(x => x[0] === o) ? o : dernierOnglet;
   const entete = t => `<div class="entete"><button class="btn plat petit" data-a="retour" aria-label="${tf('Retour')}">←</button><div class="titre">${tf(t)}</div></div>`;
-  let onglet = 'accueil';
+  let onglet = 'seance';
   function barre() {
-    $('#onglets').innerHTML = ONGLETS.map(([id, n]) => `<button data-o="${id}" class="${id === parent(onglet) ? 'on' : ''} ${id === 'seance' ? 'gym' : ''}">${ICON[id]}<span>${tf(n)}</span></button>`).join('');
+    $('#onglets').innerHTML = ONGLETS().map(([id, n]) => `<button data-o="${id}" class="${id === parent(onglet) ? 'on' : ''}">${ICON[id]}<span>${tf(n)}</span>${id === 'exploits' && E.nouvEx ? `<em>${E.nouvEx}</em>` : ''}</button>`).join('');
     $('#onglets').style.display = E.calib ? 'flex' : 'none';
   }
   $('#onglets').addEventListener('click', e => { const b = e.target.closest('button'); if (b) aller(b.dataset.o); });
-  function aller(o) { if (o === 'corps' && onglet !== 'corps') corpsRetour = onglet; if (o === 'progres') moisCal = 0; if (o === 'plan' && onglet === 'plan' && !brouillon) planVue = null; onglet = o; vib(8); barre(); dessiner(); $('#ecran').scrollTop = 0; }
+  function aller(o) { if (ONGLETS().some(x => x[0] === o)) dernierOnglet = o; if (o === 'seance') jourVu = 0; if (o === 'exploits' && E.nouvEx) { E.nouvEx = 0; sauver(); } if (o === 'corps' && onglet !== 'corps') corpsRetour = onglet; if (o === 'progres') moisCal = 0; if (o === 'plan' && onglet === 'plan' && !brouillon) planVue = null; onglet = o; vib(8); barre(); dessiner(); $('#ecran').scrollTop = 0; }
   G.aller = aller; G.__brouillon = () => brouillon; G.__planInfo = () => planInfo;
   function dessiner() {
     if (!E.calib) return calibrage();
@@ -1487,32 +1505,16 @@ tapis:quad isch/moll fess|course:quad isch/moll fess|velo:quad/isch moll|escalie
   }
 
   // ============================================================ CALIBRAGE (premier lancement)
-  let cal = { etape: 0, sexe: 'm', unite: 'kg', exp: 'debutant', obj: 'force', repos: 2 };
+  let cal = { sexe: 'm', unite: 'kg' };
   function calibrage() {
     $('#onglets').style.display = 'none';
-    const c = cal, e = $('#ecran');
-    const ch = (k, opts) => `<div class="choix">${opts.map(([v, n]) => `<button data-k="${k}" data-v="${v}" class="${String(c[k]) === String(v) ? 'on' : ''}">${tf(n)}</button>`).join('')}</div>`;
-    if (c.etape === 0) e.innerHTML = `<div class="onb"><img class="logo" src="${IMG.logo}" alt="Liftgod">
-      <p class="explique" style="text-align:center;font-size:19px">${tf('Ton journal de bord de musculation. Note chaque série en deux touches, regarde ta force monter, et deviens un dieu du gym avec tes amis.')}</p>
-      <button class="btn" data-go="1">${tf('Commencer')}</button>
-      <p class="sub pt" style="text-align:center">${tf('Moins d\'une minute pour te calibrer.')}</p></div>`;
-    else if (c.etape === 1) e.innerHTML = `<div class="onb"><div class="titre">${tf('Qui es-tu ?')}</div>
-      <label class="lbl">${tf('Pseudo')}</label><input id="cPseudo" maxlength="20" value="${esc(c.pseudo || '')}" placeholder="${tf('Ton pseudo')}" autocomplete="off">
-      <label class="lbl">${tf('Ton corps')}</label>${ch('sexe', [['m', 'Homme'], ['f', 'Femme']])}
-      <label class="lbl">${tf('Âge')}</label><input id="cAge" type="number" inputmode="numeric" min="13" max="99" value="${esc(c.age || '')}" placeholder="25">
-      <label class="lbl">${tf('Unité')}</label>${ch('unite', [['kg', 'kg'], ['lb', 'lb']])}
-      <label class="lbl">${tf('Poids du corps')}</label><input id="cPc" type="number" inputmode="decimal" step="0.1" value="${esc(c.pcAff || '')}" placeholder="${c.unite === 'lb' ? '180' : '80'}">
-      <p class="sub pt">${tf('Ton poids du corps reste privé. Il sert à mesurer ta vraie force, jamais montré à tes amis.')}</p>
-      <button class="btn" data-go="2">${tf('Suivant')}</button></div>`;
-    else if (c.etape === 2) e.innerHTML = `<div class="onb"><div class="titre">${tf('Ton entraînement')}</div>
-      <label class="lbl">${tf('Expérience')}</label>${ch('exp', [['jamais', 'Jamais entraîné'], ['debutant', 'Débutant'], ['inter', 'Intermédiaire'], ['avance', 'Avancé']])}
-      <label class="lbl">${tf('Objectif')}</label>${ch('obj', [['force', 'Force'], ['volume', 'Volume'], ['debut', 'Débuter'], ['retour', 'Retour au gym']])}
-      <label class="lbl">${tf('Jours de repos permis entre deux séances')}</label>${ch('repos', [[1, '1 jour'], [2, '2 jours'], [3, '3 jours']])}
-      <p class="sub pt">${tf('Ta série de jours au gym continue tant que tu ne dépasses pas ce nombre de jours de repos d\'affilée.')}</p>
-      <button class="btn" data-go="3">${tf('Suivant')}</button><button class="btn plat" data-go="1">${tf('Retour')}</button></div>`;
-    else if (c.etape === 3) e.innerHTML = `<div class="onb"><div class="titre">${tf('Comment on mesure ta force')}</div>
-      ${explicationForce()}
-      <button class="btn or" data-go="fin">${tf('Entrer dans le gym')}</button><button class="btn plat" data-go="2">${tf('Retour')}</button></div>`;
+    const c = cal, ch = (k, opts) => `<div class="choix">${opts.map(([v, n]) => `<button data-k="${k}" data-v="${v}" class="${String(c[k]) === String(v) ? 'on' : ''}">${tf(n)}</button>`).join('')}</div>`;
+    $('#ecran').innerHTML = `<div class="onb"><img class="logo" src="${IMG.logo}" alt="Liftgod">
+      <p class="explique" style="text-align:center;font-size:20px;margin:0">${tf('Note tes séries. Débloque des exploits.')}</p>
+      ${ch('sexe', [['m', 'Homme'], ['f', 'Femme']])}
+      <div><label class="lbl" for="cPc">${tf('Poids du corps')}</label><div class="pcl"><input id="cPc" type="number" inputmode="decimal" step="0.1" value="${esc(c.pcAff || '')}" placeholder="${c.unite === 'lb' ? '180' : '80'}">${ch('unite', [['kg', 'kg'], ['lb', 'lb']])}</div>
+      <p class="sub pt" style="margin:8px 0 0">${tf('Certains exploits comparent ta force à ton poids. Il reste sur ton téléphone.')}</p></div>
+      <button class="btn noter" data-go="fin">${tf('Ouvrir mon journal')}</button></div>`;
   }
   function explicationForce() {
     const ex = U() === 'lb' || cal.unite === 'lb' ? tf('Exemple : à 154 lb, un squat de 308 lb = 2 × ton poids.') : tf('Exemple : à 70 kg, un squat de 140 kg = 2 × ton poids.');
@@ -1527,37 +1529,24 @@ tapis:quad isch/moll fess|course:quad isch/moll fess|velo:quad/isch moll|escalie
   $('#ecran').addEventListener('click', e => {
     if (E.calib) return;
     const b = e.target.closest('button'); if (!b) return;
-    if (b.dataset.k) { cal[b.dataset.k] = b.dataset.k === 'repos' ? +b.dataset.v : b.dataset.v; if (b.dataset.k === 'unite') { const v = $('#cPc'); cal.pcAff = v && v.value; } lireCal(); calibrage(); return; }
+    if (b.dataset.k) { cal[b.dataset.k] = b.dataset.v; lireCal(); calibrage(); return; }
     if (b.dataset.go) {
-      lireCal();
-      if (b.dataset.go === '2' && cal.etape === 1) {
-        const p = (cal.pseudo || '').trim();
-        if (p.length < 2) return toast(tf('Choisis un pseudo (2 lettres ou plus).'));
-        if (window.BFB_PSEUDOS && BFB_PSEUDOS.interdit(p)) return toast(tf('Ce pseudo n\'est pas permis. Choisis-en un autre.'));
-        const pc = parseFloat(String(cal.pcAff || '').replace(',', '.')), kg = cal.unite === 'lb' ? pc / G.KG_LB : pc;
-        if (!(kg >= 30 && kg <= 250)) return toast(tf('Entre ton poids du corps.'));
-        const age = parseInt(cal.age, 10); if (!(age >= 13 && age <= 99)) return toast(tf('Entre ton âge (13 ans et plus).'));
-        cal.pc = Math.round(kg * 10) / 10;
-      }
-      if (b.dataset.go === 'fin') {
-        E.calib = { pseudo: cal.pseudo.trim(), sexe: cal.sexe, age: +cal.age, pc: cal.pc, unite: cal.unite, exp: cal.exp, obj: cal.obj, repos: cal.repos, debut: maint() };
-        E.pcHist.push({ t: maint(), kg: cal.pc }); sauver(); onglet = 'plan'; planVue = 'choix'; barre(); dessiner(); sync(); vib(20);
-        return toast(tf('Calibré. Choisis comment tu t\'entraînes.'));
-      }
-      cal.etape = +b.dataset.go || 0; calibrage(); vib(8);
+      lireCal(); const pc = parseFloat(String(cal.pcAff || '').replace(',', '.')), kg = cal.unite === 'lb' ? pc / G.KG_LB : pc;
+      if (!(kg >= 30 && kg <= 250)) return toast(tf('Entre ton poids du corps.'));
+      E.calib = { pseudo: '', sexe: cal.sexe, pc: Math.round(kg * 10) / 10, unite: cal.unite, repos: 2, debut: maint() };
+      E.pcHist.push({ t: maint(), kg: E.calib.pc }); sauver(); barre(); aller('seance'); vib(20);
     }
   });
-  function lireCal() { const g = id => { const x = $(id); return x ? x.value : undefined; }; if ($('#cPseudo')) cal.pseudo = g('#cPseudo'); if ($('#cAge')) cal.age = g('#cAge'); if ($('#cPc')) cal.pcAff = g('#cPc'); }
+  function lireCal() { if ($('#cPc')) cal.pcAff = $('#cPc').value; }
 
   // ============================================================ ACCUEIL
   function accueil() {
-    const s = ST, c = E.calib, pal = s.pal, dore = pal.p >= 5, nEx = G.EXPLOITS.filter(x => E.exploits[x.id]).length, fait = E.finiLe === G.jour(maint());
+    const s = ST, c = E.calib, pal = s.pal, dore = pal.p >= 5;
     const suiv = pal.marche < 29 ? tf('Prochain niveau : DOTS {r}', { r: nf(pal.ratioSuivant) }) : tf('Sommet atteint.');
     const lien = (a, t, sous) => `<button class="lien" data-a="${a}"><span><b>${tf(t)}</b>${sous ? `<span class="sub pt">${sous}</span>` : ''}</span><i>›</i></button>`;
     const S7 = travail7().series, nM = G.MUSCLES.filter(([m]) => S7[m] > 0).length;
     $('#ecran').innerHTML = `
-      <div class="entete"><div class="titre" style="text-align:left">${esc(c.pseudo)}</div><button class="btn plat petit" data-a="profil">${tf('Réglages')}</button></div>
-      <button class="btn gros-btn" data-a="seance"><span>${fait ? tf('Séance terminée') : tf('Je suis au gym')}<small>${E.prog ? (fait ? tf('Prochaine : {j}', { j: T('Jour {n}', { n: E.prog.idx % nJours() + 1 }) + (E.prog.jours[E.prog.idx % nJours()].nom ? ' · ' + E.prog.jours[E.prog.idx % nJours()].nom : '') }) : nomJour(E.prog.jours[indexAffiche()], indexAffiche())) : tf('Noter mes séries')}</small></span></button>
+      <div class="titre" style="margin-bottom:0">${tf('Ma force')}</div>
       <div class="socle ${dore ? 'dore' : ''}"><img class="corps" src="${corps(c.sexe, pal.p)}" alt=""></div>
       <div class="palier"><div class="nom ${dore ? '' : 'cy'}">${esc(nomPalier(pal.p, pal.n))}</div>
         <div class="barre ${dore ? 'or' : ''}"><i style="width:${Math.round(pal.frac * 100)}%"></i></div>
@@ -1571,8 +1560,6 @@ tapis:quad isch/moll fess|course:quad isch/moll fess|velo:quad/isch moll|escalie
       <div class="liens">
         ${lien('progres', 'Mes progrès', tf('Courbes, records, calendrier'))}
         ${lien('corps', 'Mon corps', nM ? tf('Muscles travaillés cette semaine : {n} sur {t}', { n: nM, t: G.MUSCLES.length }) : tf('Touche un muscle, découvre ses exercices.'))}
-        ${lien('exploits', 'Mes exploits', nEx + ' / ' + G.EXPLOITS.length)}
-        ${E.prog ? '' : lien('plan', 'Choisir un programme', tf('Importe le tien ou fais-en créer un'))}
         ${lien('pourquoi', 'Comment on mesure ta force')}
       </div>`;
   }
@@ -1601,24 +1588,25 @@ tapis:quad isch/moll fess|course:quad isch/moll fess|velo:quad/isch moll|escalie
     const persos = E.persos.map(p => p.id), recents = [...new Set([...E.sets].sort((a, b) => b.t - a.t).map(s => s.ex))].slice(0, 6), jour = itemsGym().map(x => x.ex);
     const li = id => { const d = E.dernier[id]; return `<button class="opt ${id === exoCourant ? 'on' : ''}" data-ex="${esc(id)}"><span>${esc(nomExo(id))}</span><span class="sub pt">${d ? (G.exo(id).cardio ? d.reps + ' min' : G.exo(id).sanspoids ? '× ' + d.reps : poids(d.kg) + ' × ' + d.reps) : ''}</span></button>`; };
     const groupe = (t, L, ouvert) => L.length ? `<details class="grp" ${ouvert ? 'open' : ''}><summary>${tf(t)}</summary>${L.map(li).join('')}</details>` : '';
-    const liste = () => { const q = G.normNom(rechExo); if (q) { const L = [...G.EXOS.map(x => x.id), ...persos].filter(x => G.normNom(nomExo(x)).includes(q)); const al = G.trouverExo(rechExo, E.persos); if (al && !L.includes(al)) L.unshift(al); return L.length ? L.map(li).join('') : `<p class="sub">${tf('Aucun exercice à ce nom.')}</p>`; }
-      return groupe(E.prog ? 'Au programme aujourd\'hui' : 'Ta séance', [...new Set(jour)], true) + groupe('Récents', recents.filter(x => !jour.includes(x)), true) + groupe('Powerlifting', G.EXOS.filter(x => x.cat === 'pl').map(x => x.id), !jour.length && !recents.length)
+    const liste = () => { const q = G.normNom(rechExo); if (q) { const L = [...G.EXOS.map(x => x.id), ...persos].filter(x => G.normNom(nomExo(x)).includes(q)); const al = G.trouverExo(rechExo, E.persos); if (al && !L.includes(al)) L.unshift(al); return L.map(li).join('') + (L.some(x => G.normNom(nomExo(x)) === q) ? '' : `<button class="opt" data-nouvex="1"><span class="cy">+ ${tf('Ajouter « {x} »', { x: rechExo.trim() })}</span></button>`); }
+      return groupe(PR() ? 'Au programme aujourd\'hui' : 'Aujourd\'hui', [...new Set(jour)], true) + groupe('Récents', recents.filter(x => !jour.includes(x)), true) + groupe('Powerlifting', G.EXOS.filter(x => x.cat === 'pl').map(x => x.id), !jour.length && !recents.length)
         + G.MUSCLES.map(([m, n]) => groupe(n, G.EXOS.filter(x => !x.cardio && G.EX_M[x.id] && G.EX_M[x.id][0][0] === m).map(x => x.id))).join('') + groupe('Cardio', G.EXOS.filter(x => x.cardio).map(x => x.id)) + groupe('Mes exercices', persos); };
     rechExo = ''; fenetre(`<div class="entete"><div class="titre" style="text-align:left">${tf('Quel exercice ?')}</div><button class="btn plat petit" onclick="GS.fermer()">${tf('Fermer')}</button></div>
       <input id="rechExo" placeholder="${tf('Chercher un exercice')}" autocomplete="off"><div id="listeExos">${liste()}</div>
-      <div class="rang2" style="margin-top:14px"><button class="btn plat petit" data-a="corps">${tf('Choisir par muscle')}</button><button class="btn plat petit" data-a="perso">+ ${tf('Exercice perso')}</button></div>`);
+      ${mod('force') ? `<div class="rang2" style="margin-top:14px"><button class="btn plat petit" data-a="corps">${tf('Choisir par muscle')}</button><button class="btn plat petit" data-a="perso">+ ${tf('Exercice perso')}</button></div>` : ''}`);
+    $('#listeExos').onclick = ev => { if (!ev.target.closest('[data-nouvex]')) return; const n = rechExo.replace(/\s+/g, ' ').trim().slice(0, 40); if (n.length < 2) return; if (window.BFB_PSEUDOS && BFB_PSEUDOS.interdit(n)) return toast(tf('Ce nom n\'est pas permis.')); const id = 'p-' + G.normNom(n).replace(/ /g, '-').slice(0, 30); if (id === 'p-') return; if (!E.persos.find(p => p.id === id)) E.persos.push({ id, n: n.charAt(0).toUpperCase() + n.slice(1) }); sauver(); garderExo = true; exoCourant = id; cur = null; prFlash = null; fermer(); seance(); };
     $('#rechExo').oninput = ev => { rechExo = ev.target.value; $('#listeExos').innerHTML = liste(); };
   }
   // ce qu'il y a dans la séance d'aujourd'hui : le programme (avec ce qui est prévu), puis ce qui a été fait en plus
   function itemsGym() {
-    const du = seanceDuJour(), L = E.prog ? etatJour(E.prog.jours[indexAffiche()]).map((x, k) => ({ ex: x.it.ex, p: x.p, it: x.it, faits: x.faits, k })) : ((E.file.reprise || []).map(ex => ({ ex, p: null, faits: [] })));
+    const du = seanceDuJour(), L = PR() ? etatJour(E.prog.jours[indexAffiche()]).map((x, k) => ({ ex: x.it.ex, p: x.p, it: x.it, faits: x.faits, k })) : ((E.file.reprise || []).map(ex => ({ ex, p: null, faits: [] })));
     const pris = new Set([].concat(...L.map(x => x.faits.map(s => s.id))));
     for (const s of du) if (!pris.has(s.id)) { let x = L.find(y => y.ex === s.ex); if (!x) L.push(x = { ex: s.ex, p: null, faits: [] }); x.faits.push(s); }
     for (const x of L) x.faits.sort((a, b) => a.t - b.t);
     return L;
   }
   const travail = x => x.faits.filter(s => !s.ech).length;
-  const prochainExo = L => { if (E.prog) { const x = L.find(y => y.p && travail(y) < y.p.s); return x ? x.ex : null; } const x = L.find(y => !y.faits.length); if (x) return x.ex; const d = seanceDuJour(); return d.length ? d[d.length - 1].ex : null; };
+  const prochainExo = L => { if (PR()) { const x = L.find(y => y.p && travail(y) < y.p.s); return x ? x.ex : null; } const x = L.find(y => !y.faits.length); if (x) return x.ex; const d = seanceDuJour(); return d.length ? d[d.length - 1].ex : null; };
   G.__gym = () => { const L = itemsGym(), ex = exoCourant || null, x = L.find(y => y.ex === ex); return { ex, v: cur && cur.v, reps: cur && cur.reps, connu: !!(x && (x.faits.length || x.p && x.p.kg != null)) || !!E.dernier[ex], cardio: !!(ex && G.exo(ex).cardio), sanspoids: !!(ex && G.exo(ex).sanspoids), reste: L.reduce((a, y) => a + (y.p ? Math.max(0, y.p.s - travail(y)) : 0), 0) }; };
   // exercices de la dernière séance (autre jour qu'aujourd'hui), dans l'ordre
   function derniereSeance() {
@@ -1626,13 +1614,54 @@ tapis:quad isch/moll fess|course:quad isch/moll fess|velo:quad/isch moll|escalie
     const j = G.jour(L[0].t); return [...new Set(L.filter(s => G.jour(s.t) === j).sort((a, b) => a.t - b.t).map(s => s.ex))];
   }
   const seanceDuJour = () => { const auj = G.jour(maint()); return E.sets.filter(s => G.jour(s.t) === auj).sort((a, b) => a.t - b.t); };
+  const optionsSaisie = (id, X, cardio, dq, pi, n) => `<div class="carte options">
+        ${cardio || X.sanspoids ? '' : `<div class="lbl">${tf('Changer le poids vite')}</div><div class="chips quatre">${RAPIDES().map(x => `<button class="chip" data-rapide="${x}">${x > 0 ? '+' : '−'}${Math.abs(x)}</button>`).join('')}</div>${dq ? `<div class="pt" style="margin-top:8px">${dq.L.length ? tf('Par côté : {d}', { d: dq.L.map(x => nf(x, 2)).join(' + ') }) : tf('Barre vide')}${dq.reste ? ' (+' + nf(dq.reste, 2) + ')' : ''} · <span class="sub">${tf('barre {b}', { b: dq.barre + ' ' + U() })}</span></div>` : ''}`}
+        ${cardio ? '' : `<div class="lbl" style="margin-top:14px">${tf('Effort sur 10 (RPE)')}</div><div class="chips cinq">${[6, 7, 8, 9, 10].map(x => `<button class="chip ${cur.rpe === x ? 'on' : ''}" data-rpe="${x}">${x}</button>`).join('')}</div>`}
+        <div class="opts">${cardio ? '' : `<button class="btn plat petit ${cur.ech ? 'actif' : ''}" data-a="ech">${cur.ech ? '✓ ' : ''}${tf('Série d\'échauffement')}</button>`}${X.barre && !cardio && G.echauffement(cur.v, U()).length ? `<button class="btn plat petit" data-a="chauffe">${tf('Échauffement proposé')}</button>` : ''}
+        <button class="btn plat petit" data-fiche="${esc(id)}">${tf('Comment faire ?')}</button>${pi && !n ? `<button class="btn plat petit" data-plrempl="${pi.k}">${tf('Remplacer')}</button>` : ''}</div></div>`;
+  // poids et répétitions proposés : ce qui est prévu, sinon ce qui a été fait la dernière fois
+  function preparer(id, moi, pi, n, der) {
+    const X = G.exo(id), pr = moi && moi.faits.filter(s => !s.ech).slice(-1)[0], d = E.dernier[id];
+    if (X.cardio) return cur = { v: 0, reps: pi ? pi.p.r1 : d ? d.reps : 20, km: d && d.km || 0 };
+    const kg = pr ? pr.kg : pi && pi.p.kg != null ? pi.p.kg : d ? d.kg : null, avant = der[n] || der[der.length - 1];
+    const reps = pr ? pr.reps : pi && !pi.p.amrap ? (avant && !pi.p.monte ? Math.max(pi.p.r1, Math.min(pi.p.r2, avant.reps)) : pi.p.r1) : d ? d.reps : 8;
+    cur = { v: X.sanspoids ? 0 : kg != null ? arrondi(aff(kg)) : X.pdc ? 0 : X.halt ? (U() === 'lb' ? 20 : 10) : U() === 'lb' ? 45 : 20, reps, rpe: 0, ech: false };
+  }
+  const compteur = (lab, val, a, m) => `<div class="cpt"><div class="lbl">${lab}</div><button class="val" data-a="${a}">${val}</button><div class="pm"><button data-a="${m}-" aria-label="−">−</button><button data-a="${m}+" aria-label="+">+</button></div></div>`;
+  const compteurs = X => `<div class="cpts ${X.sanspoids ? 'seul' : ''}">${X.cardio ? compteur(tf('Minutes'), cur.reps, 'saisirReps', 'r') + compteur(tf('Distance') + ' (km)', nf(cur.km || 0, 1), 'saisirKm', 'k')
+    : (X.sanspoids ? '' : compteur((X.pdc ? tf('Poids ajouté') : X.halt ? tf('Par haltère') : tf('Poids')) + ' (' + U() + ')', nf(cur.v, 2), 'saisirPoids', 'p')) + compteur(tf('Répétitions'), cur.reps, 'saisirReps', 'r')}</div>`;
+  const texteSerie = s => { const X = G.exo(s.ex); return (X.cardio ? s.reps + ' min' + (s.km ? ' · ' + nf(s.km, 1) + ' km' : '') : (X.sanspoids || (X.pdc && !s.kg) ? '' : nf(aff(s.kg), 1)) + ' × ' + s.reps) + (s.rpe ? ' @' + s.rpe : '') + (s.note ? ' ✎' : ''); };
+
+  // ============================================================ LE JOURNAL (la base) : une page par jour
+  const tJour = () => { const d = new Date(maint()); return new Date(d.getFullYear(), d.getMonth(), d.getDate() - jourVu, 12).getTime(); };
+  const langueDate = () => window.BFB_LANGUE === 'zht' ? 'zh-Hant' : window.BFB_LANGUE;
+  function journal() {
+    const t = jourVu ? tJour() : maint(), cle = G.jour(t), page = E.sets.filter(s => G.jour(s.t) === cle).sort((a, b) => a.t - b.t);
+    if (cleGym !== cle) { if (!garderExo) { exoCourant = null; prFlash = null; } cur = null; cleGym = cle; } garderExo = false;
+    if (!exoCourant && page.length && !jourVu) { exoCourant = page[page.length - 1].ex; cur = null; }
+    const id = exoCourant, X = id ? G.exo(id) : null, ordre = [...new Set(page.map(s => s.ex))], der = id ? derniersDe(id) : [], moi = id ? { faits: page.filter(s => s.ex === id) } : null, n = moi ? moi.faits.filter(s => !s.ech).length : 0;
+    if (id && !cur) preparer(id, moi, null, n, der);
+    const jourTxt = jourVu === 0 ? T('Aujourd\'hui') : jourVu === 1 ? T('Hier') : new Date(t).toLocaleDateString(langueDate(), { weekday: 'long' }), d = new Date(t).toLocaleDateString(langueDate(), { day: 'numeric', month: 'long' });
+    $('#ecran').innerHTML = `<div class="page-haut"><button class="btn plat petit" data-a="jourAvant" aria-label="${tf('Jour précédent')}">‹</button><button class="jour-titre" data-a="ouvrirCal"><b>${esc(jourTxt)}</b><span class="sub">${esc(d)}</span></button><button class="btn plat petit" data-a="jourApres" aria-label="${tf('Jour suivant')}" ${jourVu ? '' : 'style="visibility:hidden"'}>›</button></div>
+      <button class="deroule ${id ? '' : 'vide'}" data-a="changer"><span>${id ? esc(nomExo(id)) : tf('Choisis ton exercice')}</span><i>▾</i></button>
+      ${id ? `${compteurs(X)}<button class="btn noter" data-a="valider">${cur.ech ? tf('Noter l\'échauffement') : tf('Noter la série')}</button>
+        ${der.length && !X.cardio && !jourVu ? `<div class="sub avant">${tf('Dernière fois')} : ${X.sanspoids || (X.pdc && !der[0].kg) ? '' : poids(Math.max(...der.map(s => s.kg))) + ' × '}${der.slice(0, 6).map(s => s.reps).join(', ')}</div>` : ''}
+        ${mod('plus') ? `<button class="plus" data-a="plus">${E.plus ? tf('Moins d\'options') : tf('Plus d\'options')} <i>${E.plus ? '▴' : '▾'}</i></button>${E.plus ? optionsSaisie(id, X, !!X.cardio, X.barre && !X.cardio ? G.disques(cur.v, U()) : null, null, n) : ''}` : ''}` : ''}
+      ${prFlash ? `<div class="bandeau"><img src="${imgMed('eclair')}" style="width:40px" alt=""><b style="flex:1">${tf('Nouveau record')} : ${esc(nomExo((E.sets.find(s => s.id === prFlash.id) || {}).ex || id))}</b>${mod('amis') ? `<button class="btn or petit" data-a="montrerPR">${tf('Partager')}</button>` : ''}</div>` : ''}
+      ${ordre.length ? `<div class="cahier">${ordre.map(ex => `<div class="cl"><b>${esc(nomExo(ex))}</b><div class="faits">${page.filter(s => s.ex === ex).map(s => `<button data-modif="${s.id}" class="${s.pr ? 'pr' : ''} ${s.ech ? 'ech' : ''}">${texteSerie(s)}</button>`).join('')}</div></div>`).join('')}</div>` : `<p class="vide-page sub">${jourVu ? tf('Rien de noté ce jour-là.') : tf('Ta page est vide. Note ta première série.')}</p>`}
+      <button class="regl" data-a="profil">${tf('Réglages')}</button>`;
+  }
+  function ouvrirCal() { fenetre(`<div class="entete"><div class="titre" style="text-align:left">${tf('Mon journal')}</div><button class="btn plat petit" onclick="GS.fermer()">${tf('Fermer')}</button></div><div id="calJ">${calendrier()}</div>`); }
+
   function seance() {
-    const e = $('#ecran'), auj = G.jour(maint()), L = itemsGym(), P = E.prog, iJ = P ? indexAffiche() : 0;
+    if (!PR()) return journal();
+    if (jourVu) return journal();
+    const e = $('#ecran'), auj = G.jour(maint()), L = itemsGym(), P = PR(), iJ = P ? indexAffiche() : 0;
     const cle = auj + (P ? P.id : ''); if (cleGym !== cle) { if (cleGym) { exoCourant = garderExo ? exoCourant : null; cur = null; prFlash = null; } cleGym = cle; } garderExo = false;
     const fini = E.finiLe === auj && !exoCourant; if (!exoCourant && !fini) { exoCourant = prochainExo(L); cur = null; }
     const id = exoCourant, prevus = L.filter(x => x.p), tot = prevus.reduce((a, x) => a + x.p.s, 0), faits = prevus.reduce((a, x) => a + Math.min(x.p.s, travail(x)), 0);
-    const haut = `<div class="titre" style="margin-bottom:4px">${tf('Au gym')}</div>${P ? `<div class="sub" style="display:flex;justify-content:space-between"><span>${nomJour(P.jours[iJ], iJ)}</span><b>${faits} / ${tot}</b></div><div class="barre" style="max-width:none;margin:6px 0 14px"><i style="width:${tot ? faits / tot * 100 : 0}%"></i></div>` : `<div style="height:10px"></div>`}`;
-    const record = prFlash ? `<div class="bandeau"><img src="${imgMed('eclair')}" style="width:40px" alt=""><div style="flex:1"><b>${tf('Nouveau record')}</b><div class="pt">${esc(nomExo((E.sets.find(s => s.id === prFlash.id) || {}).ex || id))} · ${tf('1RM estimé : {p}', { p: poids(prFlash.e) })}</div></div><button class="btn or petit" data-a="montrerPR">${tf('Partager')}</button></div>` : '';
+    const haut = `<div class="entete" style="margin-bottom:4px"><div class="titre" style="text-align:left">${tf('Aujourd\'hui')}</div><button class="btn plat petit" data-a="profil">${tf('Réglages')}</button></div>${P ? `<div class="sub" style="display:flex;justify-content:space-between"><span>${nomJour(P.jours[iJ], iJ)}</span><b>${faits} / ${tot}</b></div><div class="barre" style="max-width:none;margin:6px 0 14px"><i style="width:${tot ? faits / tot * 100 : 0}%"></i></div>` : `<div style="height:10px"></div>`}`;
+    const record = prFlash ? `<div class="bandeau"><img src="${imgMed('eclair')}" style="width:40px" alt=""><div style="flex:1"><b>${tf('Nouveau record')}</b><div class="pt">${esc(nomExo((E.sets.find(s => s.id === prFlash.id) || {}).ex || id))} · ${tf('1RM estimé : {p}', { p: poids(prFlash.e) })}</div></div>${mod('amis') ? `<button class="btn or petit" data-a="montrerPR">${tf('Partager')}</button>` : ''}</div>` : '';
     const liste = L.length ? `<div class="st">${tf('Ma séance')}</div><div class="carte liste">${L.map(x => { const n = travail(x), c = !!G.exo(x.ex).cardio, sp = G.exo(x.ex).sanspoids; return `<div class="gl ${x.ex === id ? 'la' : ''}"><button class="glt" data-ex="${esc(x.ex)}"><span class="rond ${x.p ? (n >= x.p.s ? 'ok' : '') : n ? 'ok' : ''}">${(x.p ? n >= x.p.s : n) ? '✓' : ''}</span><span style="flex:1">${esc(nomExo(x.ex))}${x.p ? `<span class="sub pt">${textePresc(x.it, x.p, true)}</span>` : ''}</span><b class="sub">${x.p ? n + ' / ' + x.p.s : n || ''}</b></button>
         ${x.faits.length ? `<div class="faits">${x.faits.map(s => `<button data-modif="${s.id}" class="${s.pr ? 'pr' : ''} ${s.ech ? 'ech' : ''}">${c ? s.reps + ' min' : (sp || (G.exo(s.ex).pdc && !s.kg) ? '' : nf(aff(s.kg), 1)) + ' × ' + s.reps}${s.rpe ? ' @' + s.rpe : ''}${s.note ? ' ✎' : ''}</button>`).join('')}</div>` : ''}</div>`; }).join('')}</div>${L.some(x => x.faits.length) ? `<p class="sub pt">${tf('Touche une série pour la corriger ou ajouter une note.')}</p>` : ''}` : '';
     const terminerBtn = seanceDuJour().length ? `<button class="btn ${id ? 'plat' : ''}" style="margin-top:12px" data-a="terminer">${tf('Terminer la séance')}</button>` : '';
@@ -1646,26 +1675,16 @@ tapis:quad isch/moll fess|course:quad isch/moll fess|velo:quad/isch moll|escalie
     }
     const X = G.exo(id), cardio = !!X.cardio, moi = L.find(x => x.ex === id && x.p && travail(x) < x.p.s) || L.find(x => x.ex === id), pi = moi && moi.p ? moi : null, n = moi ? travail(moi) : 0, der = derniersDe(id);
     if (!cur) {
-      const pr = moi && moi.faits.filter(s => !s.ech).slice(-1)[0], d = E.dernier[id];
-      if (cardio) cur = { v: 0, reps: pi ? pi.p.r1 : d ? d.reps : 20, km: d && d.km || 0 };
-      else { const kg = pr ? pr.kg : pi && pi.p.kg != null ? pi.p.kg : d ? d.kg : null, avant = der[n] || der[der.length - 1];
-        const reps = pr ? pr.reps : pi && !pi.p.amrap ? (avant && !pi.p.monte ? Math.max(pi.p.r1, Math.min(pi.p.r2, avant.reps)) : pi.p.r1) : d ? d.reps : 8;
-        cur = { v: X.sanspoids ? 0 : kg != null ? arrondi(aff(kg)) : X.pdc ? 0 : X.halt ? (U() === 'lb' ? 20 : 10) : U() === 'lb' ? 45 : 20, reps, rpe: 0, ech: false }; }
+      preparer(id, moi, pi, n, der);
     }
     const dq = X.barre && !cardio ? G.disques(cur.v, U()) : null, ouvert = !!E.plus;
-    const compteur = (lab, val, a, m) => `<div class="cpt"><div class="lbl">${lab}</div><button class="val" data-a="${a}">${val}</button><div class="pm"><button data-a="${m}-" aria-label="−">−</button><button data-a="${m}+" aria-label="+">+</button></div></div>`;
     e.innerHTML = `${haut}${record}
       <div class="lbl">${tf('Exercice')}</div><button class="deroule" data-a="changer"><img src="${imgExo(id)}" alt=""><span>${esc(nomExo(id))}</span><i>▾</i></button>
       <div class="infos">${pi ? `<div><span class="sub">${tf('Prévu')}</span><b>${textePresc(pi.it, pi.p)}</b></div>` : ''}${der.length && !cardio ? `<div><span class="sub">${tf('Dernière fois')}</span><b>${X.sanspoids || (X.pdc && !der[0].kg) ? '' : poids(Math.max(...der.map(s => s.kg))) + ' × '}${der.slice(0, 6).map(s => s.reps).join(', ')}</b></div>` : ''}</div>
-      <div class="cpts ${X.sanspoids ? 'seul' : ''}">${cardio ? compteur(tf('Minutes'), cur.reps, 'saisirReps', 'r') + compteur(tf('Distance') + ' (km)', nf(cur.km || 0, 1), 'saisirKm', 'k')
-        : (X.sanspoids ? '' : compteur((X.pdc ? tf('Poids ajouté') : X.halt ? tf('Par haltère') : tf('Poids')) + ' (' + U() + ')', nf(cur.v, 2), 'saisirPoids', 'p')) + compteur(tf('Répétitions'), cur.reps, 'saisirReps', 'r')}</div>
+      ${compteurs(X)}
       <button class="btn noter" data-a="valider">${cur.ech ? tf('Noter l\'échauffement') : pi && n < pi.p.s ? tf('Noter la série {a} sur {b}', { a: n + 1, b: pi.p.s }) : tf('Noter la série')}</button>
-      <button class="plus" data-a="plus">${ouvert ? tf('Moins d\'options') : tf('Plus d\'options')} <i>${ouvert ? '▴' : '▾'}</i></button>
-      ${ouvert ? `<div class="carte options">
-        ${cardio || X.sanspoids ? '' : `<div class="lbl">${tf('Changer le poids vite')}</div><div class="chips quatre">${RAPIDES().map(x => `<button class="chip" data-rapide="${x}">${x > 0 ? '+' : '−'}${Math.abs(x)}</button>`).join('')}</div>${dq ? `<div class="pt" style="margin-top:8px">${dq.L.length ? tf('Par côté : {d}', { d: dq.L.map(x => nf(x, 2)).join(' + ') }) : tf('Barre vide')}${dq.reste ? ' (+' + nf(dq.reste, 2) + ')' : ''} · <span class="sub">${tf('barre {b}', { b: dq.barre + ' ' + U() })}</span></div>` : ''}`}
-        ${cardio ? '' : `<div class="lbl" style="margin-top:14px">${tf('Effort sur 10 (RPE)')}</div><div class="chips cinq">${[6, 7, 8, 9, 10].map(x => `<button class="chip ${cur.rpe === x ? 'on' : ''}" data-rpe="${x}">${x}</button>`).join('')}</div>`}
-        <div class="opts">${cardio ? '' : `<button class="btn plat petit ${cur.ech ? 'actif' : ''}" data-a="ech">${cur.ech ? '✓ ' : ''}${tf('Série d\'échauffement')}</button>`}${X.barre && !cardio && G.echauffement(cur.v, U()).length ? `<button class="btn plat petit" data-a="chauffe">${tf('Échauffement proposé')}</button>` : ''}
-        <button class="btn plat petit" data-fiche="${esc(id)}">${tf('Comment faire ?')}</button>${pi && !n ? `<button class="btn plat petit" data-plrempl="${pi.k}">${tf('Remplacer')}</button>` : ''}</div></div>` : ''}
+      ${mod('plus') || P ? `<button class="plus" data-a="plus">${ouvert ? tf('Moins d\'options') : tf('Plus d\'options')} <i>${ouvert ? '▴' : '▾'}</i></button>` : ''}
+      ${ouvert && (mod('plus') || P) ? optionsSaisie(id, X, cardio, dq, pi, n) : ''}
       ${liste}${terminerBtn}`;
   }
   const arrondi = v => Math.round(v / (U() === 'lb' ? 0.5 : 0.25)) * (U() === 'lb' ? 0.5 : 0.25);
@@ -1674,10 +1693,10 @@ tapis:quad isch/moll fess|course:quad isch/moll fess|velo:quad/isch moll|escalie
     const X = G.exo(exoCourant), cardio = !!X.cardio;
     const kg = cardio ? 0 : Math.round(versKg(cur.v) * 100) / 100, reps = cur.reps, id = exoCourant;
     if (!(reps >= 1 && reps <= 300) || !(kg >= 0 && kg <= 1500)) return toast(tf('Valeurs impossibles.'));
-    const avant = ST.best[id], e1 = G.e1rm(kg, reps), pr = !cardio && !cur.ech && avant !== undefined && e1 > avant + 0.01 && kg > 0;
-    const s = { id: uuid(), ex: id, kg, reps, t: maint(), pr: pr ? 1 : 0 };
+    const avant = ST.best[id], e1 = G.e1rm(kg, reps), pr = !cardio && !cur.ech && avant !== undefined && e1 > avant + 0.01 && kg > 0 && !jourVu;
+    const s = { id: uuid(), ex: id, kg, reps, t: jourVu ? Math.max(tJour(), ...E.sets.filter(x => G.jour(x.t) === G.jour(tJour())).map(x => x.t + 60000)) : maint(), pr: pr ? 1 : 0 };
     if (cur.rpe) s.rpe = cur.rpe; if (cur.ech) s.ech = 1; if (cardio && cur.km) s.km = Math.round(cur.km * 10) / 10;
-    E.sets.push(s); if (!cur.ech) E.dernier[id] = { kg, reps, km: s.km }; E.file.sets.push(s.id);
+    E.sets.push(s); if (jourVu) { E.sets.sort((a, b) => a.t - b.t); G.refaireRecords(E.sets); } if (!cur.ech && !jourVu) E.dernier[id] = { kg, reps, km: s.km }; E.file.sets.push(s.id);
     prFlash = pr ? { id: s.id, e: e1 } : null;
     vib(pr ? [30, 40, 60] : 18);
     const palAvant = ST.pal.marche; recalc();
@@ -1685,11 +1704,11 @@ tapis:quad isch/moll fess|course:quad isch/moll fess|velo:quad/isch moll|escalie
     if (ST.meilleureSerie > (E.meilleureSerie || 0)) E.meilleureSerie = ST.meilleureSerie;
     if (seanceDuJour().filter(x => x.rpe >= 10).length >= 5) E.soc.ego = 1;
     verifierObjectifs();
-    sauver(); if (!cardio) chrono(E.repos || 90);
+    sauver(); if (!cardio && !jourVu && mod('chrono')) chrono(E.repos || 90);
     if (pr) publier('pr', { ex: id, kg, reps, e: Math.round(e1 * 10) / 10 }, s.id);
-    if (ST.pal.marche > palAvant) { toast(`<b class="or">${esc(nomPalier(ST.pal.p, ST.pal.n))}</b><br>${tf('Tu t\'élèves.')}`, 3600); if (ST.pal.marche % 3 === 0) publier('tier', { p: ST.pal.p }); }
+    if (mod('force') && ST.pal.marche > palAvant) { toast(`<b class="or">${esc(nomPalier(ST.pal.p, ST.pal.n))}</b><br>${tf('Tu t\'élèves.')}`, 3600); if (ST.pal.marche % 3 === 0) publier('tier', { p: ST.pal.p }); }
     if (s.ech) cur.ech = false;   // l'échauffement ne reste pas coché
-    else { E.finiLe = null; cur.rpe = 0; if (E.prog) {
+    else { E.finiLe = null; cur.rpe = 0; if (PR()) {
       const L = itemsGym(), mien = L.filter(x => x.ex === id && x.p), prevu = mien.reduce((a, x) => a + x.p.s, 0);
       if (mien.length && seanceDuJour().filter(x => x.ex === id && !x.ech).length === prevu) { exoCourant = prochainExo(L); cur = null; if (exoCourant && !pr) toast(tf('Suivant : {x}', { x: nomExo(exoCourant) }), 1500);
         const auj = G.jour(maint()); if (!exoCourant && E.prog.completLe !== auj) { E.prog.completLe = auj; E.soc.progComplets = (E.soc.progComplets || 0) + 1; } }
@@ -1704,11 +1723,11 @@ tapis:quad isch/moll fess|course:quad isch/moll fess|velo:quad/isch moll|escalie
     const s = E.sets.find(x => x.id === idSet); if (!s) return; const X = G.exo(s.ex), cardio = !!X.cardio;
     fenetre(`<div class="titre">${tf('Modifier la série')}</div>
       <div class="rang2">${cardio ? '' : `<div><div class="lbl">${tf('Poids')} (${U()})</div><input id="mKg" type="number" inputmode="decimal" step="0.25" value="${arrondi(aff(s.kg))}"></div>`}<div><div class="lbl">${cardio ? tf('Minutes') : tf('Répétitions')}</div><input id="mReps" type="number" inputmode="numeric" value="${s.reps}"></div></div>
-      ${cardio ? '' : `<div class="chips" style="margin:12px 0;align-items:center"><span class="lbl">RPE</span>${[0, 6, 7, 8, 9, 10].map(r => `<button class="chip ${(s.rpe || 0) === r ? 'on' : ''}" data-mrpe="${r}">${r || '—'}</button>`).join('')}</div>
-      <label class="chips" style="align-items:center;gap:10px;margin-bottom:12px"><input id="mEch" type="checkbox" ${s.ech ? 'checked' : ''} style="width:26px;height:26px"> ${tf('Série d\'échauffement')}</label>`}
+      <div style="height:12px"></div>${cardio ? '' : `<div ${mod('plus') || s.rpe || s.ech ? '' : 'hidden'}><div class="chips" style="margin:0 0 12px;align-items:center"><span class="lbl">RPE</span>${[0, 6, 7, 8, 9, 10].map(r => `<button class="chip ${(s.rpe || 0) === r ? 'on' : ''}" data-mrpe="${r}">${r || '—'}</button>`).join('')}</div>
+      <label class="chips" style="align-items:center;gap:10px;margin-bottom:12px"><input id="mEch" type="checkbox" ${s.ech ? 'checked' : ''} style="width:26px;height:26px"> ${tf('Série d\'échauffement')}</label></div>`}
       <div class="lbl">${tf('Note (douleur, sensation…)')}</div><input id="mNote" maxlength="140" value="${esc(s.note || '')}" placeholder="${tf('Une phrase…')}">
       <button class="btn" style="margin-top:14px" id="mOk">${tf('Enregistrer')}</button>
-      <button class="btn plat" style="margin-top:8px" data-a="media" data-set="${s.id}">${tf('Ajouter une photo ou une vidéo')}</button>
+      ${mod('amis') ? `<button class="btn plat" style="margin-top:8px" data-a="media" data-set="${s.id}">${tf('Ajouter une photo ou une vidéo')}</button>` : ''}
       <button class="btn rouge" style="margin-top:8px" id="mSuppr">${tf('Supprimer cette série')}</button>`);
     let rpe = s.rpe || 0;
     $('#fenetre').querySelectorAll('[data-mrpe]').forEach(b => b.onclick = () => { rpe = +b.dataset.mrpe; $('#fenetre').querySelectorAll('[data-mrpe]').forEach(x => x.classList.toggle('on', x === b)); });
@@ -1716,7 +1735,7 @@ tapis:quad isch/moll fess|course:quad isch/moll fess|velo:quad/isch moll|escalie
       const reps = parseInt($('#mReps').value, 10), kg = cardio ? 0 : Math.round(versKg(parseFloat(String($('#mKg').value).replace(',', '.'))) * 100) / 100;
       if (!(reps >= 1 && reps <= 300) || !(kg >= 0 && kg <= 1500)) return toast(tf('Valeurs impossibles.'));
       s.reps = reps; s.kg = kg; if (rpe) s.rpe = rpe; else delete s.rpe; if ($('#mEch') && $('#mEch').checked) { s.ech = 1; s.pr = 0; } else delete s.ech;
-      const n = $('#mNote').value.replace(/[\r\n]+/g, ' ').trim(); if (n) s.note = n; else delete s.note;
+      const n = $('#mNote').value.replace(/[\r\n]+/g, ' ').trim(); if (n) s.note = n; else delete s.note; if (kg !== undefined) G.refaireRecords(E.sets);
       if (!E.file.sets.includes(s.id)) { E.file.maj = E.file.maj || []; if (!E.file.maj.includes(s.id)) E.file.maj.push(s.id); }
       sauver(); recalc(); fermer(); (onglet === 'plan' ? plan : seance)(); sync(); toast(tf('Série modifiée.'));
     };
@@ -1810,7 +1829,7 @@ tapis:quad isch/moll fess|course:quad isch/moll fess|velo:quad/isch moll|escalie
   }
   // à la fin de la séance : le programme avance d'un jour
   function avancerProgramme() {
-    const P = E.prog, auj = G.jour(maint()); if (!P || P.avanceLe === auj) return;
+    const P = PR(), auj = G.jour(maint()); if (!P || P.avanceLe === auj) return;
     const i = P.idx % nJours(), et = etatJour(P.jours[i]); if (!et.some(x => x.faits.length)) return;
     P.jourFait = i; P.avanceLe = auj; P.faits = (P.faits || 0) + 1; P.idx = (i + 1) % nJours(); planForce = false;
     E.soc.progJours = (E.soc.progJours || 0) + 1; if (P.faits % nJours() === 0) E.soc.progSemaines = (E.soc.progSemaines || 0) + 1;
@@ -2080,7 +2099,7 @@ tapis:quad isch/moll fess|course:quad isch/moll fess|velo:quad/isch moll|escalie
       ${X.aide ? `<div class="lbl" style="margin-top:14px">${tf('Comment faire')}</div><p class="explique" style="margin-top:4px">${tf(X.aide)}</p>` : ''}
       ${b && !X.cardio && !X.sanspoids ? `<p class="pt">${tf('Ton 1RM estimé : {p}', { p: poids(b) })}</p>` : ''}
       ${exoCourant === id && onglet === 'seance' ? '' : `<button class="btn" data-ex="${esc(id)}">${tf('Faire cet exercice')}</button>`}
-      ${E.prog && !E.prog.jours.every(j => j.items.some(i => i.ex === id)) ? `<button class="btn plat" style="margin-top:8px" data-ajprog="${esc(id)}">+ ${tf('Ajouter à mon programme')}</button>` : ''}
+      ${PR() && !E.prog.jours.every(j => j.items.some(i => i.ex === id)) ? `<button class="btn plat" style="margin-top:8px" data-ajprog="${esc(id)}">+ ${tf('Ajouter à mon programme')}</button>` : ''}
       <button class="btn plat" style="margin-top:8px" onclick="GS.fermer()">${tf('Fermer')}</button>`);
     if (p.length) { const co = {}; a.forEach(m => co[m] = [0.75, 'feu']); p.forEach(m => co[m] = [1, 'or']); ['f', 'b'].forEach(async v => { try { const P = await chargerVue(sexeVue(v)), c = $(v === 'f' ? '#mF' : '#mB'); if (c) peindre(c, P, co); } catch (e) {} }); }
   }
@@ -2288,10 +2307,10 @@ tapis:quad isch/moll fess|course:quad isch/moll fess|velo:quad/isch moll|escalie
   // ============================================================ EXPLOITS
   function verifierExploits(silence) {
     const nouveaux = [];
-    for (const x of G.EXPLOITS) if (!E.exploits[x.id] && (!x.pro || E.pro)) { let ok = false; try { ok = x.c(ST, E); } catch (e) {} if (ok) { E.exploits[x.id] = maint(); nouveaux.push(x); } }
+    for (const x of G.EXPLOITS) if (!E.exploits[x.id] && (!x.pro || E.pro) && exVisible(x)) { let ok = false; try { ok = x.c(ST, E); } catch (e) {} if (ok) { E.exploits[x.id] = maint(); nouveaux.push(x); } }
     if (!nouveaux.length) return;
-    sauver();
-    if (!silence) { const x = nouveaux[0]; toast(`<img src="${imgMed(x.img)}" style="width:64px;display:block;margin:0 auto 4px"><b class="or">${esc(titreEx(x))}</b><br><span class="pt">${esc(texteEx(x))}</span>`, 4200); vib([20, 30, 20]); }
+    if (onglet !== 'exploits') E.nouvEx = (E.nouvEx || 0) + nouveaux.length; sauver(); barre();
+    if (!silence) { const x = nouveaux[0]; toast(`<div class="gagne"><img src="${imgMed(x.img)}" alt=""><div><span class="sub pt">${tf('Exploit débloqué')}${nouveaux.length > 1 ? ' (+' + (nouveaux.length - 1) + ')' : ''}</span><b class="or">${esc(titreEx(x))}</b><span class="pt">${esc(texteEx(x))}</span></div></div>`, 4200); vib([20, 30, 20]); }
     if (silence !== 'import') for (const x of nouveaux.slice(0, 3)) if (x.fam !== 'social') publier('exploit', { id: x.id });
   }
   const varsEx = x => x.vars ? Object.assign({}, x.vars, x.vars.exo ? { exo: T(x.vars.exo) } : {}, x.vars.n != null ? { n: nf(x.vars.n) } : {}) : undefined;
@@ -2299,36 +2318,51 @@ tapis:quad isch/moll fess|course:quad isch/moll fess|velo:quad/isch moll|escalie
   const texteEx = x => T(x.texte, varsEx(x));
 
   // ============================================================ PROFIL
+  // un exploit qui dépend d'une fonction éteinte ne se montre pas (et ne se gagne pas)
+  const besoinEx = x => x.fam === 'social' || x.pro ? 'amis' : /^(pg-|bilan|j-hopper)/.test(x.id) ? 'prog' : /^(p-|dots|gl-|meet|obj|co-carte|co-complet|co-divin|j-boi|j-queen)/.test(x.id) ? 'force' : /^(rpe|ech-|co-chauffe|j-ego)/.test(x.id) ? 'plus' : null;
+  function exVisible(x) { const b = besoinEx(x); return !b || mod(b) || !!E.exploits[x.id]; }
+  // où en est-on ? [fait, visé, unité] pour les familles qui se comptent
+  function avanceEx(x) {
+    const s = ST, n = +(x.id.match(/-([\d.]+)$/) || [])[1], t = { 't-piano': 480, 't-voiture': 1400, 't-elephant': 7200, 't-avion': 62000, 't-baleine': 150000, 't-station': 450000, 't-million': 1e6 }[x.id];
+    if (t) return [aff(s.tonnage), aff(t), U()]; if (/^pr-/.test(x.id)) return [s.prs, n, T('records')]; if (/^s-/.test(x.id)) return [s.serie, n, T('jours')]; if (/^q-/.test(x.id)) return [s.nSeances, n, T('séances')]; if (/^n-/.test(x.id)) return [s.nSets, n, T('séries')];
+    const r = x.id.match(/^r-(\w+)-([\d.]+)$/); if (r) return [s.rapport[r[1]] || 0, +r[2] * (E.calib.sexe === 'f' ? 0.72 : 1), T('× ton poids')]; return null;
+  }
+  let toutExp = false;
   function ecranExploits() {
-    const ok = x => !!E.exploits[x.id], L = [...G.EXPLOITS].sort((a, b) => ok(b) - ok(a)), n = L.filter(ok).length;
-    $('#ecran').innerHTML = `${entete('Mes exploits')}<div class="sub" style="margin-bottom:12px">${tf('Gagnés : {n} sur {t}', { n, t: L.length })}</div>
-      <div class="meds">${L.map(x => `<button class="med ${ok(x) ? 'ok' : ''}" data-exp="${x.id}"><img src="${imgMed(x.img)}" alt="" style="${ok(x) ? '' : 'filter:grayscale(1) brightness(.45)'}">${esc(titreEx(x))}${x.pro ? ' <span class="or">★</span>' : ''}</button>`).join('')}</div>`;
+    const L = G.EXPLOITS.filter(exVisible), ok = L.filter(x => E.exploits[x.id]).sort((a, b) => E.exploits[b.id] - E.exploits[a.id]), non = L.filter(x => !E.exploits[x.id]);
+    const vus = {}, proches = non.map(x => ({ x, a: avanceEx(x) })).filter(y => y.a && y.a[0] > 0).map(y => Object.assign(y, { f: Math.min(0.99, y.a[0] / y.a[1]) })).sort((a, b) => b.f - a.f).filter(y => { const k = y.x.id.split('-')[0]; if (vus[k]) return false; return vus[k] = true; }).slice(0, 3);
+    const med = x => `<button class="med ${E.exploits[x.id] ? 'ok' : ''}" data-exp="${x.id}"><img src="${imgMed(x.img)}" alt="" style="${E.exploits[x.id] ? '' : 'filter:grayscale(1) brightness(.45)'}">${esc(titreEx(x))}</button>`;
+    $('#ecran').innerHTML = `<div class="titre" style="margin-bottom:0">${tf('Exploits')}</div><div class="sub" style="margin-bottom:14px">${tf('Gagnés : {n} sur {t}', { n: ok.length, t: L.length })}</div>
+      ${proches.length ? `<div class="st" style="margin-top:0">${tf('Bientôt à toi')}</div><div class="liens" style="margin-top:0">${proches.map(({ x, a, f }) => `<button class="lien proche" data-exp="${x.id}"><img src="${imgMed(x.img)}" alt=""><span><b>${esc(titreEx(x))}</b><span class="barre" style="max-width:none;display:block"><i style="width:${Math.round(f * 100)}%"></i></span><span class="sub pt">${nf(a[0], a[1] < 10 ? 2 : 0)} / ${nf(a[1], a[1] < 10 ? 2 : 0)} ${esc(a[2])}</span></span></button>`).join('')}</div>` : ''}
+      ${ok.length ? `<div class="st">${tf('Gagnés')}</div><div class="meds">${ok.map(med).join('')}</div>` : `<p class="explique">${tf('Note ta première série : ton premier exploit t\'attend.')}</p>`}
+      <div class="st">${tf('À gagner')}</div><div class="meds">${(toutExp ? non : non.slice(0, 9)).map(med).join('')}</div>${toutExp || non.length <= 9 ? '' : `<button class="btn plat" style="margin-top:14px" data-a="toutExp">${tf('Tout voir')} (${non.length})</button>`}`;
   }
   function profil() {
-    const c = E.calib, s = ST;
+    const c = E.calib, un = Object.values(E.mods || {}).some(Boolean);
     $('#ecran').innerHTML = `${entete('Réglages')}
-      <div class="carte" style="display:flex;align-items:center;gap:14px"><div class="ava" style="width:60px;height:60px"><img src="${corps(c.sexe, s.pal.p)}" alt=""></div><div style="flex:1"><b style="font-size:21px">${esc(c.pseudo)}</b>${E.pro ? '<span class="pro">ENHANCED</span>' : ''}<div class="sub pt">${tf('Niv. {n}', { n: s.niveau.n })} · ${tf('{x} XP', { x: nf(s.xp) })} · ${esc(nomPalier(s.pal.p, s.pal.n))}</div></div></div>
-      <div class="st">${tf('Mon profil')}</div>
       <div class="carte">
-        <div class="lbl">${tf('Poids du corps')} (${U()})</div><div style="display:flex;gap:8px;margin:6px 0 12px"><input id="pPc" type="number" inputmode="decimal" step="0.1" value="${nf(aff(c.pc), 1).replace(/\s/g, '').replace(',', '.')}"><button class="btn petit" data-a="pc">${tf('Mettre à jour')}</button></div>
-        <div class="lbl">${tf('Unité')}</div><div class="chips" style="margin:6px 0 12px">${['kg', 'lb'].map(u => `<button class="chip ${U() === u ? 'on' : ''}" data-unite="${u}">${u}</button>`).join('')}</div>
-        <div class="lbl">${tf('Jours de repos permis entre deux séances')}</div><div class="chips" style="margin:6px 0 12px">${[1, 2, 3].map(r => `<button class="chip ${c.repos === r ? 'on' : ''}" data-repos="${r}">${r}</button>`).join('')}</div>
-        <div class="lbl">${tf('Repos entre les séries')}</div><div class="chips" style="margin:6px 0 12px">${[60, 90, 120, 180].map(r => `<button class="chip ${E.repos === r ? 'on' : ''}" data-chrono="${r}">${Math.floor(r / 60)}:${String(r % 60).padStart(2, '0')}</button>`).join('')}</div>
-        <div class="lbl">${tf('Ton corps')}</div><div class="chips" style="margin:6px 0 12px">${[['m', 'Homme'], ['f', 'Femme']].map(([v, l]) => `<button class="chip ${c.sexe === v ? 'on' : ''}" data-sexe="${v}">${tf(l)}</button>`).join('')}</div>
-        <div class="lbl">${tf('Qui peut voir tes lifts')}</div><div class="chips" style="margin:6px 0 12px"><button class="chip ${c.public ? 'on' : ''}" data-public="1">${tf('Public')}</button><button class="chip ${!c.public ? 'on' : ''}" data-public="0">${tf('Privé')}</button></div>
-        <div class="lbl">${tf('Rappels')}</div><button class="btn plat petit" style="margin:6px 0 12px;width:100%" data-a="rappels">${E.rappels && E.rappels.jours && E.rappels.jours.length ? tf('{n} jours à {h}', { n: E.rappels.jours.length, h: E.rappels.heure }) : tf('Choisir mes jours de gym')}</button>
-        <div class="lbl">${tf('Langue')}</div><select id="pLangue" style="margin-top:6px">${(window.BFB_LANGUES || [['fr', 'Français']]).map(([k, n]) => `<option value="${k}" ${k === window.BFB_LANGUE ? 'selected' : ''}>${n}</option>`).join('')}</select>
+        <div class="lbl">${tf('Poids du corps')} (${U()})</div><div style="display:flex;gap:8px;margin:6px 0 14px"><input id="pPc" type="number" inputmode="decimal" step="0.1" value="${nf(aff(c.pc), 1).replace(/\s/g, '').replace(',', '.')}"><button class="btn petit" data-a="pc">${tf('Mettre à jour')}</button></div>
+        <div class="rang2"><div><div class="lbl">${tf('Unité')}</div><div class="chips" style="margin-top:6px">${['kg', 'lb'].map(u => `<button class="chip ${U() === u ? 'on' : ''}" data-unite="${u}">${u}</button>`).join('')}</div></div>
+        <div><div class="lbl">${tf('Ton corps')}</div><div class="chips" style="margin-top:6px">${[['m', 'Homme'], ['f', 'Femme']].map(([v, l]) => `<button class="chip ${c.sexe === v ? 'on' : ''}" data-sexe="${v}">${tf(l)}</button>`).join('')}</div></div></div>
+        <div class="lbl" style="margin-top:14px">${tf('Langue')}</div><select id="pLangue" style="margin-top:6px">${(window.BFB_LANGUES || [['fr', 'Français']]).map(([k, n]) => `<option value="${k}" ${k === window.BFB_LANGUE ? 'selected' : ''}>${n}</option>`).join('')}</select>
       </div>
+      <div class="st">${tf('Ajouter des fonctions')}</div><p class="sub" style="margin:-4px 0 10px">${tf('Le journal marche sans elles. Allume seulement ce que tu veux.')}</p>
+      <div class="liens" style="margin-top:0">${MODS.map(([k, n, t]) => `<button class="lien" data-mod="${k}" role="switch" aria-checked="${mod(k)}"><span><b>${tf(n)}</b><span class="sub pt">${tf(t)}</span></span><u class="inter ${mod(k) ? 'on' : ''}"></u></button>`).join('')}</div>
+      ${mod('chrono') ? `<div class="st">${tf('Repos entre les séries')}</div><div class="chips">${[60, 90, 120, 180].map(r => `<button class="chip ${E.repos === r ? 'on' : ''}" data-chrono="${r}">${Math.floor(r / 60)}:${String(r % 60).padStart(2, '0')}</button>`).join('')}</div>` : ''}
+      ${mod('amis') ? `<div class="st">${tf('Amis')}</div><div class="carte"><div class="lbl">${tf('Qui peut voir tes lifts')}</div><div class="chips" style="margin:6px 0 12px"><button class="chip ${c.public ? 'on' : ''}" data-public="1">${tf('Public')}</button><button class="chip ${!c.public ? 'on' : ''}" data-public="0">${tf('Privé')}</button></div>${E.pro ? `<p class="explique" style="margin:0">${tf('Merci ! Tu as accès à tout : vidéos de lift, stats avancées, exploits exclusifs.')}</p>` : `<button class="btn or" data-a="pro">${tf('Découvrir Enhanced')}</button>`}</div>` : ''}
+      <div class="st">${tf('Jours de gym')}</div><div class="carte"><div class="lbl">${tf('Jours de repos permis sans casser ta série')}</div><div class="chips" style="margin:6px 0 12px">${[1, 2, 3].map(r => `<button class="chip ${c.repos === r ? 'on' : ''}" data-repos="${r}">${r}</button>`).join('')}</div><button class="btn plat petit" style="width:100%" data-a="rappels">${E.rappels && E.rappels.jours && E.rappels.jours.length ? tf('{n} jours à {h}', { n: E.rappels.jours.length, h: E.rappels.heure }) : tf('Me rappeler mes jours de gym')}</button></div>
       ${carteDonnees()}
-      <div class="st">Liftgod Enhanced</div>
-      <div class="carte">${E.pro ? `<p class="explique" style="margin:0">${tf('Merci ! Tu as accès à tout : vidéos de lift, stats avancées, exploits exclusifs.')}</p>` : `<button class="btn or" data-a="pro">${tf('Découvrir Enhanced')}</button>`}</div>
-      <div class="st">${tf('Compte')}</div>
-      <div class="carte">
-        <button class="btn plat" data-a="pourquoi">${tf('Comment on mesure ta force')}</button>
-        <button class="btn plat" style="margin-top:8px" data-a="confid">${tf('Confidentialité et conditions')}</button>
-        <button class="btn rouge" style="margin-top:8px" data-a="supprCompte">${tf('Supprimer mon compte')}</button>
-      </div>
+      <div class="carte"><button class="btn plat" data-a="confid">${tf('Confidentialité et conditions')}</button><button class="btn rouge" style="margin-top:8px" data-a="supprCompte">${mod('amis') || G.srv.uid() ? tf('Supprimer mon compte') : tf('Tout effacer')}</button></div>
       <p class="sub pt" style="text-align:center;margin-top:18px">Liftgod · Black Forge Bison</p>`;
+  }
+  function basculer(k) {
+    E.mods = E.mods || {}; if (k === 'amis' && !E.mods.amis && !(E.calib.pseudo && E.calib.age)) return demanderPseudo();
+    E.mods[k] = !E.mods[k]; exoCourant = null; cur = null; vib(10); sauver(); barre(); const y = $('#ecran').scrollTop; profil(); $('#ecran').scrollTop = y; recalc(); verifierExploits(true); if (k === 'amis' && E.mods.amis) sync();
+  }
+  function demanderPseudo() {
+    fenetre(`<div class="titre">${tf('Allumer Amis')}</div><p class="explique" style="margin-top:0">${tf('Ton journal sera copié sur notre serveur. Tes amis voient tes records et tes exploits, jamais ton poids du corps.')}</p>
+      <label class="lbl">${tf('Pseudo')}</label><input id="aPseudo" maxlength="20" autocomplete="off" value="${esc(E.calib.pseudo || '')}" style="margin:6px 0 12px"><label class="lbl">${tf('Âge')}</label><input id="aAge" type="number" inputmode="numeric" value="${esc(E.calib.age || '')}" style="margin-top:6px"><button class="btn" id="aOk" style="margin-top:14px">${tf('Allumer')}</button>`);
+    $('#aOk').onclick = () => { const p = $('#aPseudo').value.trim(), a = parseInt($('#aAge').value, 10); if (p.length < 2) return toast(tf('Choisis un pseudo (2 lettres ou plus).')); if (window.BFB_PSEUDOS && BFB_PSEUDOS.interdit(p)) return toast(tf('Ce pseudo n\'est pas permis. Choisis-en un autre.')); if (!(a >= 13 && a <= 99)) return toast(tf('Entre ton âge (13 ans et plus).')); E.calib.pseudo = p; E.calib.age = a; fermer(); basculer('amis'); };
   }
 
   // ============================================================ RÉSEAU (serveur)
@@ -2455,7 +2489,7 @@ tapis:quad isch/moll fess|course:quad isch/moll fess|velo:quad/isch moll|escalie
   }
 
   async function publier(kind, payload, setId) {
-    if (!E.calib) return null;
+    if (!E.calib || !mod('amis')) return null;
     try { await G.srv.connecter(); await pousserSets(); const r = await G.srv.ajouter('gs_events', [{ user_id: G.srv.uid(), kind, payload }]); const id = r && r[0] && r[0].id; if (setId && id) { E.evParSet = E.evParSet || {}; E.evParSet[setId] = id; sauver(); } soc.charge = false; return id; } catch (e) { return null; }
   }
   async function pousserProfil() {
@@ -2479,18 +2513,21 @@ tapis:quad isch/moll fess|course:quad isch/moll fess|velo:quad/isch moll|escalie
     E.file = { sets: [], suppr: [], maj: [], reprise: E.file.reprise || null }; sauver();
   }
   let syncEnCours = false;
-  async function sync() { if (syncEnCours || !E.calib) return; syncEnCours = true; try { await G.srv.connecter(); await pousserSets(); await pousserProfil(); } catch (e) {} syncEnCours = false; }
+  async function sync() { if (syncEnCours || !E.calib || !mod('amis')) return; syncEnCours = true; try { await G.srv.connecter(); await pousserSets(); await pousserProfil(); } catch (e) {} syncEnCours = false; }
   // ============================================================ actions (un seul écouteur)
   document.addEventListener('click', async ev => {
     if (!E.calib || !ev.target.closest('#ecran,#fenetre')) return;
-    const b = ev.target.closest('[data-a],[data-ex],[data-prog],[data-per],[data-exp],[data-unite],[data-repos],[data-chrono],[data-sexe],[data-tri],[data-profil],[data-react],[data-signaler],[data-voir],[data-vue],[data-accepter],[data-refuser],[data-comm],[data-ouvcom],[data-effcom],[data-sigcom],[data-public],[data-cat],[data-rapide],[data-rpe],[data-modif],[data-obj],[data-muscle],[data-clieu],[data-fiche],[data-ajprog],[data-mois],[data-jour],[data-plrempl],[data-plgo],[data-ploub],[data-plq],[data-plit],[data-pladd],[data-pldel],[data-plup],[data-pljdel],[data-plrep]');
+    const b = ev.target.closest('[data-a],[data-ex],[data-prog],[data-per],[data-exp],[data-unite],[data-repos],[data-chrono],[data-sexe],[data-tri],[data-profil],[data-react],[data-signaler],[data-voir],[data-vue],[data-accepter],[data-refuser],[data-comm],[data-ouvcom],[data-effcom],[data-sigcom],[data-public],[data-cat],[data-rapide],[data-rpe],[data-modif],[data-mod],[data-obj],[data-muscle],[data-clieu],[data-fiche],[data-ajprog],[data-mois],[data-jour],[data-plrempl],[data-plgo],[data-ploub],[data-plq],[data-plit],[data-pladd],[data-pldel],[data-plup],[data-pljdel],[data-plrep]');
     if (!b) return;
     const d = b.dataset;
     if ((d.a && d.a.startsWith('pl') || d.plgo != null || d.ploub != null || d.plq || d.plit || d.pladd != null || d.pldel || d.plup || d.pljdel != null || d.plrep != null) && actionPlan(d.a, d)) return;
+    if (d.mod) return basculer(d.mod);
     if (d.muscle) return choisirMuscle(d.muscle);
     if (d.clieu) { corpsLieu = d.clieu; return ecranCorps(); }
     if (d.fiche) return ficheExo(d.fiche);
     if (d.ajprog) return ajouterAuProgramme(d.ajprog);
+    if (d.mois && $('#calJ')) { moisCal = Math.min(0, moisCal + +d.mois); $('#calJ').innerHTML = calendrier(); return; }
+    if (d.jour && $('#calJ')) { jourVu = Math.max(0, G.jnum(G.jour(maint())) - G.jnum(d.jour)); fermer(); return seance(); }
     if (d.mois) { moisCal = Math.min(0, moisCal + +d.mois); const y = $('#ecran').scrollTop; progres(); $('#ecran').scrollTop = y; return; }
     if (d.jour) return voirJour(d.jour);
     if (d.plrempl != null) return remplacer(+d.plrempl);
@@ -2521,8 +2558,12 @@ tapis:quad isch/moll fess|course:quad isch/moll fess|velo:quad/isch moll|escalie
     const a = d.a;
     if (a === 'seance') return aller('seance');
     if (a === 'changer') return menuExos();
+    if (a === 'jourAvant') { jourVu++; return seance(); }
+    if (a === 'jourApres') { jourVu = Math.max(0, jourVu - 1); return seance(); }
+    if (a === 'ouvrirCal') { moisCal = 0; return ouvrirCal(); }
+    if (a === 'toutExp') { toutExp = true; return ecranExploits(); }
     if (a === 'corps') { fermer(); return aller('corps'); }
-    if (a === 'retour') return aller('accueil');
+    if (a === 'retour') return aller(dernierOnglet);
     if (a === 'progres' || a === 'profil' || a === 'exploits') return aller(a);
     if (a === 'plus') { E.plus = !E.plus; sauver(); return seance(); }
     if (a === 'montrerPR') { const i = prFlash.id; return fenetre(`<div class="titre">${tf('Partager ton record')}</div><button class="btn" data-a="partagerSet" data-set="${i}">${tf('Créer une image')}</button><button class="btn plat" style="margin-top:8px" data-a="media" data-set="${i}">${tf('Publier une photo ou une vidéo')}</button><button class="btn plat" style="margin-top:8px" onclick="GS.fermer()">${tf('Fermer')}</button>`); }
@@ -2681,10 +2722,11 @@ tapis:quad isch/moll fess|course:quad isch/moll fess|velo:quad/isch moll|escalie
   // ---- compte
   function confidentialite() {
     fenetre(`<div class="titre">${tf('Confidentialité')}</div><div class="explique">
-      <p>${tf('Ton journal (séries, poids du corps, calibrage) est privé : seul toi peux le lire.')}</p>
+      <p>${tf('Tant que la fonction Amis est éteinte, ton journal reste sur ton téléphone. Rien n\'est envoyé.')}</p>
+      <p>${tf('Si tu allumes Amis, ton journal est copié sur notre serveur. Il reste privé : seul toi peux le lire en entier.')}</p>
       <p>${tf('Tes amis acceptés voient seulement ton pseudo, ton palier, ton score DOTS, ton % de progrès, ta série, tes records, tes exploits et tes vidéos. Jamais ton poids du corps.')}</p>
       <p>${tf('Aucune pub, aucun traceur publicitaire. Tes données ne sont ni vendues ni partagées.')}</p>
-      <p>${tf('Tu peux supprimer ton compte et toutes tes données à tout moment, ici dans ton profil.')}</p>
+      <p>${tf('Tu peux tout effacer à tout moment, dans les réglages.')}</p>
       <p class="sub">${tf('Liftgod n\'est pas un avis médical. Entraîne-toi prudemment.')}</p>
       <p class="sub">Black Forge Bison · blackforgebison@gmail.com</p></div><button class="btn plat" onclick="GS.fermer()">${tf('Fermer')}</button>`);
   }
@@ -2693,23 +2735,24 @@ tapis:quad isch/moll fess|course:quad isch/moll fess|velo:quad/isch moll|escalie
       <button class="btn rouge" id="okSuppr">${tf('Oui, tout supprimer')}</button><button class="btn plat" style="margin-top:8px" onclick="GS.fermer()">${tf('Annuler')}</button>`);
     $('#okSuppr').onclick = async () => {
       try {
-        await G.srv.connecter();
+        if (G.srv.uid()) { await G.srv.connecter();
         try { const vs = await G.srv.get('gs_posts', 'select=path&user_id=eq.' + G.srv.uid()); for (const v of vs) await G.srv.supprMedia(v.path).catch(() => {}); } catch (e) {}
-        await G.srv.rpc('gs_delete_account');
+        await G.srv.rpc('gs_delete_account'); }
       } catch (e) { if (!/délai|fetch|network/i.test(e.message || '')) return toast(tf('Impossible pour l\'instant. Réessaie avec le réseau.')); }
-      try { localStorage.removeItem(CLE); } catch (e) {} G.srv.oublier(); E = vide(); cal = { etape: 0, sexe: 'm', unite: 'kg', exp: 'debutant', obj: 'force', repos: 2 }; soc = socVide();
-      fermer(); onglet = 'accueil'; barre(); dessiner(); toast(tf('Compte supprimé.'));
+      try { localStorage.removeItem(CLE); } catch (e) {} G.srv.oublier(); E = vide(); cal = { sexe: 'm', unite: 'kg' }; soc = socVide();
+      fermer(); onglet = dernierOnglet = 'seance'; exoCourant = null; cur = null; barre(); dessiner(); toast(tf('Tout est effacé.'));
     };
   }
 
   // ============================================================ démarrage
   barre(); dessiner();
   if (E.calib) { recalc(); verifierExploits(true); sync(); }
-  document.addEventListener('visibilitychange', () => { if (!document.hidden && E.calib) { recalc(); if (onglet === 'accueil') accueil(); sync(); } });
+  document.addEventListener('visibilitychange', () => { if (!document.hidden && E.calib) { recalc(); if (onglet === 'accueil') accueil(); else if (onglet === 'seance') seance(); sync(); } });
   const q = (location.hash + location.search).match(/[?&#]ami=([A-Z0-9-]+)/i); if (q && E.calib) setTimeout(() => entrerCode(q[1]), 600);
 
   // banc de test pour les robots
   window.__T = Object.assign(window.__T || {}, {
+    mods: (L, ident) => { Object.assign(E.calib, ident || {}); E.mods = {}; L.forEach(k => E.mods[k] = true); sauver(); barre(); dessiner(); },
     etat: () => E, stats: () => (recalc(), ST), aller, valider: (ex, kg, reps) => { exoCourant = ex; cur = { v: aff(kg), reps }; valider(); },
     ajouterSets: L => { for (const s of L) E.sets.push(Object.assign({ id: uuid(), pr: 0 }, s)); sauver(); recalc(); verifierExploits(true); dessiner(); },
     remettre: () => { localStorage.removeItem(CLE); G.srv.oublier(); location.reload(); }, sync, chargerAmis, soc: () => soc, publier
