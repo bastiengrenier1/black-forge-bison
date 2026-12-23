@@ -1,5 +1,5 @@
 {
- "maj": "2026-12-19",
+ "maj": "2026-12-23",
  "jeux": [
   {
    "id": "tour-sans-fin",
@@ -100,7 +100,7 @@
   {
    "id": "profondeurs",
    "nom": "Abyss Delvers",
-   "etat": "bientot",
+   "etat": "sorti",
    "ios": "6845322889",
    "android": null,
    "web": "https://blackforgebison.com/",
