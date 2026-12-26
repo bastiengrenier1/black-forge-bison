@@ -4,9 +4,9 @@
 <link rel="icon" type="image/png" href="favicon.png">
 <meta name="apple-mobile-web-app-title" content="Liftgod"><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
-<meta name="theme-color" content="#11151b"><title>Liftgod</title>
+<meta name="theme-color" content="#0b0c0e"><title>Liftgod</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@500;600;700&family=Barlow+Condensed:wght@600;700&display=swap" rel="stylesheet">
 <script>window.BFB_JEU='godstrength';</script>
 <script>window.BFB_LANG={};</script>
 <script>// Black Forge Bison — langues des jeux (21 langues).
@@ -42,7 +42,7 @@
 })();
 </script>
 <style>:root{--noir:#050608;--gr:#0c0f13;--gr2:#121720;--ti:#1a212b;--ti2:#232c38;--ligne:rgba(120,220,255,.16);--cyan:#5fe3ff;--cyan2:#28b8e0;--or:#f2c54b;--or2:#ffdf8a;--txt:#e9f2f7;--sub:#8fa3b3;--rouge:#ff6b6b;--vert:#5be3a2;
---t:'Michroma',system-ui,sans-serif;--c:'Rajdhani',system-ui,sans-serif;--safeb:env(safe-area-inset-bottom,0px);--safet:env(safe-area-inset-top,0px)}
+--t:'Michroma',system-ui,sans-serif;--c:'Barlow',system-ui,sans-serif;--safeb:env(safe-area-inset-bottom,0px);--safet:env(safe-area-inset-top,0px)}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;height:100%;background:var(--noir);color:var(--txt);font-family:var(--c);font-size:18px;overflow:hidden;-webkit-user-select:none;user-select:none}
 button{font-family:inherit;font-size:inherit;color:inherit;border:0;background:none;cursor:pointer;touch-action:manipulation}
@@ -188,86 +188,86 @@ textarea{resize:vertical;line-height:1.35}
 @media (min-width:700px){.meds{grid-template-columns:repeat(6,minmax(0,1fr))}}
 
 /* ================= v3 (critiques de Bastien, 21 déc.) : sobre, contrasté, boutons pleins, plus de décor de jeu ================= */
-:root{--noir:#11151b;--gr:#171c24;--gr2:#1c222c;--ti:#222a35;--ti2:#2c3644;--ligne:#36414f;--cyan:#58d3f5;--cyan2:#58d3f5;--sub:#a9b7c4;--txt:#f3f7fa;--t:'Rajdhani',system-ui,sans-serif}
-html,body{background:#11151b}
-#fond{opacity:1;background:linear-gradient(180deg,#1a2029 0,#11151b 340px)}
+:root{--noir:#0b0c0e;--gr:#0f1012;--gr2:#16181b;--ti:#1c1f23;--ti2:#26292e;--ligne:#22252a;--cyan:#58d3f5;--cyan2:#58d3f5;--sub:#a3a8af;--txt:#f4f4f2;--t:'Barlow',system-ui,sans-serif}
+html,body{background:#0b0c0e}
+#fond{opacity:1;background:linear-gradient(180deg,#16181b 0,#0b0c0e 340px)}
 .titre{font-size:27px;font-weight:700;letter-spacing:0;text-transform:none;color:var(--txt);line-height:1.15}
 .st{font-size:20px;font-weight:700;letter-spacing:0;text-transform:none;color:var(--txt);margin:26px 0 10px}.st:after{display:none}
 .lbl{font-size:16px;font-weight:600;letter-spacing:0;text-transform:none;color:var(--sub)}
 .pt{font-size:16px}.explique{font-size:18px;color:#d5dee6}
-.carte{background:#1c222c;border:1px solid #2d3744;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none}
-.btn{background:#58d3f5;border:1px solid #58d3f5;color:#06212b;font-size:20px;font-weight:700;letter-spacing:0;text-transform:none;box-shadow:none}
+.carte{background:#16181b;border:1px solid #22252a;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none}
+.btn{background:#f4f4f2;border-color:transparent;color:#0b0c0e;font-size:20px;font-weight:700;letter-spacing:0;text-transform:none;box-shadow:none}
 .btn.or{background:#f2c54b;border-color:#f2c54b;color:#2a1e00;box-shadow:none}
-.btn.plat{background:#2c3644;border-color:#4a596b;color:#f3f7fa}
-.btn.plat.actif{background:#58d3f5;border-color:#58d3f5;color:#06212b}
+.btn.plat{background:#26292e;border-color:transparent;color:#f4f4f2}
+.btn.plat.actif{background:#f4f4f2;border-color:transparent;color:#0b0c0e}
 .btn.rouge{background:#7c2330;border-color:#a93445;color:#fff}
 .btn.petit{font-size:17px;min-height:46px;padding:4px 14px;line-height:1.1}
-.chip{background:#2c3644;border-color:#4a596b;color:#f3f7fa;font-size:17px;font-weight:600;min-height:44px}
-.chip.on{background:#58d3f5;border-color:#58d3f5;color:#06212b}.chip.on *{color:inherit!important}
-.choix button{background:#2c3644;border-color:#4a596b;font-weight:600}.choix button.on{background:#58d3f5;border-color:#58d3f5;color:#06212b;box-shadow:none}
-input,select,textarea{background:#0d1116;border-color:#4a596b}
-.barre{height:8px;border-radius:4px;background:#2c3644}.barre i{background:#58d3f5;box-shadow:none}.barre.or i{background:#f2c54b;box-shadow:none}
+.chip{background:#26292e;border-color:transparent;color:#f4f4f2;font-size:17px;font-weight:600;min-height:44px}
+.chip.on{background:#f4f4f2;border-color:transparent;color:#0b0c0e}.chip.on *{color:inherit!important}
+.choix button{background:#26292e;border-color:transparent;font-weight:600}.choix button.on{background:#f4f4f2;border-color:transparent;color:#0b0c0e;box-shadow:none}
+input,select,textarea{background:#0d1116;border-color:transparent}
+.barre{height:8px;border-radius:4px;background:#26292e}.barre i{background:#58d3f5;box-shadow:none}.barre.or i{background:#f2c54b;box-shadow:none}
 .pro{font-size:15px;font-weight:700;letter-spacing:0}
-#onglets{background:#171c24;border-top:1px solid #2d3744;-webkit-backdrop-filter:none;backdrop-filter:none;padding:6px 8px calc(var(--safeb) + 6px);gap:6px}
-#onglets button{font-size:15px;font-weight:600;letter-spacing:0;text-transform:none;color:#a9b7c4;min-height:56px;border-radius:14px;gap:2px}
+#onglets{background:#0f1012;border-top:1px solid #22252a;-webkit-backdrop-filter:none;backdrop-filter:none;padding:6px 8px calc(var(--safeb) + 6px);gap:6px}
+#onglets button{font-size:15px;font-weight:600;letter-spacing:0;text-transform:none;color:#a3a8af;min-height:56px;border-radius:14px;gap:2px}
 #onglets button.on{color:#58d3f5;text-shadow:none}#onglets button.on svg{filter:none}
-#onglets button.gym{color:#f3f7fa;background:#2c3644}#onglets button.gym.on{background:#58d3f5;color:#06212b}
-#fenetre{background:#1a2029;border-color:#36414f}
-#toast{background:#2c3644;border-color:#58d3f5;font-size:18px}
+#onglets button.gym{color:#f4f4f2;background:#26292e}#onglets button.gym.on{background:#f4f4f2;color:#0b0c0e}
+#fenetre{background:#16181b;border-color:#22252a}
+#toast{background:#26292e;border-color:#58d3f5;font-size:18px}
 .entete{display:flex;align-items:center;gap:12px;margin-bottom:14px}.entete .titre{margin:0;flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 /* accueil */
 .gros-btn{min-height:84px;font-size:27px}.gros-btn small{display:block;font-size:17px;font-weight:600;opacity:.8;margin-top:2px}
 .socle{height:min(34vh,300px);margin-top:12px}.socle img.corps{animation:none;filter:none}.socle.dore img.corps{filter:none}
 .palier{margin-top:4px}.palier .nom,.palier .nom.cy{font-size:27px;font-weight:700;letter-spacing:0;text-transform:none;text-shadow:none}.palier .nom.cy{color:var(--txt)}
 .stat .u{font-size:15px}
-.liens{margin-top:14px;border:1px solid #2d3744;border-radius:16px;overflow:hidden;background:#1c222c}
-.lien{display:flex;align-items:center;gap:12px;width:100%;min-height:64px;padding:10px 16px;text-align:left;font-size:19px;border-bottom:1px solid #2d3744}.lien:last-child{border-bottom:0}
-.lien span{flex:1}.lien .pt{display:block}.lien i,.exl .cy{font-style:normal;font-size:26px;color:#58d3f5}.lien:active{background:#2c3644}
+.liens{margin-top:14px;border:1px solid #22252a;border-radius:16px;overflow:hidden;background:#16181b}
+.lien{display:flex;align-items:center;gap:12px;width:100%;min-height:64px;padding:10px 16px;text-align:left;font-size:19px;border-bottom:1px solid #22252a}.lien:last-child{border-bottom:0}
+.lien span{flex:1}.lien .pt{display:block}.lien i,.exl .cy{font-style:normal;font-size:26px;color:#58d3f5}.lien:active{background:#26292e}
 /* au gym */
-.deroule{display:flex;align-items:center;gap:12px;width:100%;min-height:68px;margin-top:6px;padding:8px 16px;border-radius:14px;background:#2c3644;border:2px solid #58d3f5;font-size:23px;font-weight:700;text-align:left;line-height:1.1}
+.deroule{display:flex;align-items:center;gap:12px;width:100%;min-height:68px;margin-top:6px;padding:8px 16px;border-radius:14px;background:#26292e;border:2px solid #58d3f5;font-size:23px;font-weight:700;text-align:left;line-height:1.1}
 .deroule span{flex:1}.deroule i{font-style:normal;font-size:28px;color:#58d3f5}.deroule img{width:48px;height:38px;object-fit:contain}
 .infos{margin:10px 2px 0;font-size:18px}.infos div{display:flex;gap:10px;justify-content:space-between;padding:2px 0}.infos b{text-align:right}
 .cpts{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0}.cpts.seul{grid-template-columns:1fr}
-.cpt{background:#1c222c;border:1px solid #2d3744;border-radius:16px;padding:12px 10px;text-align:center}
+.cpt{background:#16181b;border:1px solid #22252a;border-radius:16px;padding:12px 10px;text-align:center}
 .cpt .val{display:block;width:100%;font-size:54px;font-weight:700;line-height:1;margin:8px 0 10px;min-height:54px}
-.cpt .pm{display:grid;grid-template-columns:1fr 1fr;gap:8px}.cpt .pm button{height:54px;border-radius:12px;background:#2c3644;border:1px solid #4a596b;font-size:32px;font-weight:700;line-height:1}.cpt .pm button:active{background:#58d3f5;color:#06212b}
+.cpt .pm{display:grid;grid-template-columns:1fr 1fr;gap:8px}.cpt .pm button{height:54px;border-radius:12px;background:#26292e;border:1px solid transparent;font-size:32px;font-weight:700;line-height:1}.cpt .pm button:active{background:#f4f4f2;color:#0b0c0e}
 .noter{min-height:70px;font-size:24px}
 .plus{width:100%;min-height:48px;margin-top:6px;font-size:18px;font-weight:600;color:#58d3f5}.plus i{font-style:normal}
 .options{margin-top:4px}.quatre,.cinq{display:grid;gap:8px;margin-top:6px;grid-template-columns:repeat(4,1fr)}.cinq{grid-template-columns:repeat(5,1fr)}.quatre .chip,.cinq .chip{justify-content:center;border-radius:12px;padding:6px 2px}
 .opts{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px}.opts .btn{width:100%}
-.liste{padding:0;overflow:hidden}.gl{border-bottom:1px solid #2d3744;padding:2px 12px}.gl:last-child{border-bottom:0}.gl.la{background:#26303d}
+.liste{padding:0;overflow:hidden}.gl{border-bottom:1px solid #22252a;padding:2px 12px}.gl:last-child{border-bottom:0}.gl.la{background:#1f2226}
 .glt{display:flex;align-items:center;gap:12px;width:100%;min-height:54px;text-align:left;font-size:19px;font-weight:600;line-height:1.15}.glt .pt{display:block;font-weight:500}
-.rond{width:28px;height:28px;border-radius:50%;border:2px solid #6b7c8e;display:flex;align-items:center;justify-content:center;flex:none;font-size:17px}.rond.ok{background:#58d3f5;border-color:#58d3f5;color:#06212b}
-.faits{display:flex;flex-wrap:wrap;gap:6px;padding:0 0 10px 40px}.faits button{min-height:42px;padding:4px 12px;border-radius:10px;background:#2c3644;border:1px solid #4a596b;font-size:17px;font-weight:600}.faits .pr{border-color:#f2c54b;color:#ffdf8a}.faits .ech{opacity:.7;font-style:italic}
+.rond{width:28px;height:28px;border-radius:50%;border:2px solid #6b7c8e;display:flex;align-items:center;justify-content:center;flex:none;font-size:17px}.rond.ok{background:#f4f4f2;border-color:transparent;color:#0b0c0e}
+.faits{display:flex;flex-wrap:wrap;gap:6px;padding:0 0 10px 40px}.faits button{min-height:42px;padding:4px 12px;border-radius:10px;background:#26292e;border:1px solid transparent;font-size:17px;font-weight:600}.faits .pr{border-color:#f2c54b;color:#ffdf8a}.faits .ech{opacity:.7;font-style:italic}
 .etapes{margin:18px 0 0;padding-left:26px;font-size:19px;line-height:1.5;color:#d5dee6}
-.opt{display:flex;align-items:center;gap:10px;width:100%;min-height:52px;padding:6px 12px;text-align:left;font-size:19px;font-weight:600;border-top:1px solid #2d3744}.opt span:first-child{flex:1}.opt.on{background:#26303d;color:#58d3f5}
-.grp{margin-top:8px;border:1px solid #2d3744;border-radius:14px;background:#1c222c;overflow:hidden}.grp summary{min-height:52px;display:flex;align-items:center;padding:0 14px;font-size:19px;font-weight:700;list-style:none}.grp summary::-webkit-details-marker{display:none}.grp summary:after{content:'▾';margin-left:auto;color:#58d3f5;font-size:22px}.grp[open] summary:after{content:'▴'}
+.opt{display:flex;align-items:center;gap:10px;width:100%;min-height:52px;padding:6px 12px;text-align:left;font-size:19px;font-weight:600;border-top:1px solid #22252a}.opt span:first-child{flex:1}.opt.on{background:#1f2226;color:#58d3f5}
+.grp{margin-top:8px;border:1px solid #22252a;border-radius:14px;background:#16181b;overflow:hidden}.grp summary{min-height:52px;display:flex;align-items:center;padding:0 14px;font-size:19px;font-weight:700;list-style:none}.grp summary::-webkit-details-marker{display:none}.grp summary:after{content:'▾';margin-left:auto;color:#58d3f5;font-size:22px}.grp[open] summary:after{content:'▴'}
 #listeExos>.opt{border-radius:0}#listeExos{margin-top:10px}
 /* programme */
 .jour{margin-top:12px!important}.jour.la{border:2px solid #58d3f5}.jt{display:flex;align-items:center;gap:10px;font-size:21px}.jt b{flex:1}
-.badge{background:#58d3f5;color:#06212b;font-size:15px;font-weight:700;border-radius:8px;padding:3px 9px;white-space:nowrap}.badge.ok{background:#5be3a2}
-.jl{display:flex;justify-content:space-between;gap:12px;width:100%;min-height:42px;align-items:center;text-align:left;font-size:18px;font-weight:600;border-top:1px solid #2d3744;line-height:1.1}.jt+.jl{border-top:0;margin-top:4px}.jl span:last-child{text-align:right;font-weight:500;font-size:17px;flex:none;max-width:56%}
+.badge{background:#f4f4f2;color:#0b0c0e;font-size:15px;font-weight:700;border-radius:8px;padding:3px 9px;white-space:nowrap}.badge.ok{background:#5be3a2}
+.jl{display:flex;justify-content:space-between;gap:12px;width:100%;min-height:42px;align-items:center;text-align:left;font-size:18px;font-weight:600;border-top:1px solid #22252a;line-height:1.1}.jt+.jl{border-top:0;margin-top:4px}.jl span:last-child{text-align:right;font-weight:500;font-size:17px;flex:none;max-width:56%}
 .med{font-size:15px;font-weight:600}
 .holo-socle{border-color:rgba(88,211,245,.3);box-shadow:none}.holo-in{filter:none}.holo .scan{display:none}
 @media (min-width:700px){.titre{font-size:32px}.socle{height:min(38vh,440px)}#onglets button{font-size:18px;letter-spacing:0}.btn{font-size:22px}}
 
-.serie button{font-size:19px;font-weight:600}.serie button .pt{font-weight:500}.reacts button{font-size:17px;background:#2c3644;border-color:#4a596b}
-.chrono{position:relative;right:auto;bottom:auto;width:auto;height:46px;flex:none;border-radius:0;border:0;border-top:1px solid #2d3744;box-shadow:none;background:#1c222c;display:flex;justify-content:space-between;padding:0 18px;font-size:19px;z-index:1;overflow:hidden}.chrono i{position:absolute;left:0;top:0;bottom:0;background:#245061}.chrono span,.chrono b{position:relative}.chrono b{color:#58d3f5}
+.serie button{font-size:19px;font-weight:600}.serie button .pt{font-weight:500}.reacts button{font-size:17px;background:#26292e;border-color:transparent}
+.chrono{position:relative;right:auto;bottom:auto;width:auto;height:46px;flex:none;border-radius:0;border:0;border-top:1px solid #22252a;box-shadow:none;background:#16181b;display:flex;justify-content:space-between;padding:0 18px;font-size:19px;z-index:1;overflow:hidden}.chrono i{position:absolute;left:0;top:0;bottom:0;background:#245061}.chrono span,.chrono b{position:relative}.chrono b{color:#58d3f5}
 #toast{width:calc(100vw - 32px);max-width:480px;pointer-events:none}
 /* ================= v4 : la base = journal + exploits ================= */
 .pcl{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:6px}.pcl input{font-size:26px;font-weight:700;text-align:center;min-width:0}
 .page-haut{display:flex;align-items:center;gap:10px;margin-bottom:14px}.page-haut .btn{width:52px;font-size:28px;padding:0;flex:none}
 .jour-titre{flex:1;min-height:52px;text-align:center;line-height:1.1}.jour-titre b{display:block;font-size:27px}.jour-titre b::first-letter{text-transform:uppercase}
 .avant{text-align:center;margin-top:10px}
-.cahier{margin-top:22px;border-top:1px solid #36414f}.cl{padding:14px 2px 4px;border-bottom:1px solid #36414f}.cl b{font-size:21px}.cl .faits{padding:8px 0 10px}.cl .faits button{font-size:19px;min-height:44px}
+.cahier{margin-top:22px;border-top:1px solid #22252a}.cl{padding:14px 2px 4px;border-bottom:1px solid #22252a}.cl b{font-size:21px}.cl .faits{padding:8px 0 10px}.cl .faits button{font-size:19px;min-height:44px}
 .vide-page{text-align:center;margin:34px 0;font-size:19px}
-.regl{display:block;margin:22px auto 0;min-height:44px;padding:0 20px;color:#a9b7c4;font-size:17px;text-decoration:underline;text-underline-offset:4px}
+.regl{display:block;margin:22px auto 0;min-height:44px;padding:0 20px;color:#a3a8af;font-size:17px;text-decoration:underline;text-underline-offset:4px}
 #onglets button{position:relative}#onglets em{position:absolute;top:4px;left:calc(50% + 12px);min-width:22px;height:22px;border-radius:11px;background:#f2c54b;color:#2a1e00;font-style:normal;font-size:15px;font-weight:700;line-height:22px;padding:0 5px}
 .gagne{display:flex;align-items:center;gap:14px;text-align:left}.gagne img{width:92px;height:92px;flex:none}.gagne span,.gagne b{display:block}.gagne b{font-size:23px;line-height:1.1;margin:2px 0}
 .proche img{width:54px;height:54px;flex:none}.proche .barre{margin:7px 0 5px}
-.inter{width:54px;height:32px;border-radius:16px;background:#4a596b;position:relative;flex:none;text-decoration:none}.inter:after{content:'';position:absolute;top:4px;left:4px;width:24px;height:24px;border-radius:50%;background:#fff;transition:left .15s}.inter.on{background:#58d3f5}.inter.on:after{left:26px}
+.inter{width:54px;height:32px;border-radius:16px;background:transparent;position:relative;flex:none;text-decoration:none}.inter:after{content:'';position:absolute;top:4px;left:4px;width:24px;height:24px;border-radius:50%;background:#fff;transition:left .15s}.inter.on{background:#58d3f5}.inter.on:after{left:26px}
 /* ================= v5 : de la vie dans le journal ================= */
-.barbell{position:relative;display:block;width:100%;height:150px;margin:12px 0 0;border-radius:18px;background:radial-gradient(ellipse at 50% 50%,#2a3544,#171d26 75%);border:1px solid #36414f;overflow:hidden}
+.barbell{position:relative;display:block;width:100%;height:150px;margin:12px 0 0;border-radius:18px;background:radial-gradient(ellipse at 50% 50%,#2a3544,#171d26 75%);border:1px solid #22252a;overflow:hidden}
 .barbell .fer{position:absolute;left:8px;right:8px;top:62px;height:52px;margin-top:-26px;display:flex}.barbell .fer img{width:134px;height:52px;flex:none}.barbell .fer i{flex:1;background-size:auto 100%;background-position:center;margin:0 -1px}
 .barbell .pl{position:absolute;top:6px;height:112px;width:108px;display:flex;align-items:center}.barbell .pl.g{right:calc(100% - 121px);flex-direction:row-reverse}.barbell .pl.d{left:calc(100% - 121px)}
 .barbell .pl img{flex:none;object-fit:fill;filter:drop-shadow(0 3px 3px rgba(0,0,0,.45))}
@@ -276,20 +276,59 @@ input,select,textarea{background:#0d1116;border-color:#4a596b}
 .barbell.leve .fer,.barbell.leve .pl{animation:leve .6s ease-in-out}@keyframes leve{0%{transform:translateY(0)}20%{transform:translateY(9px)}55%{transform:translateY(-11px)}100%{transform:translateY(0)}}
 .barbell.record{animation:brille 1.6s ease-out}@keyframes brille{0%,40%{border-color:#f2c54b;box-shadow:0 0 34px #f2c54b88}}
 .barbell .cotes{position:absolute;left:0;right:0;bottom:5px;font-size:16px;color:#b9c6d2}.barbell+.rack{margin-top:10px}
-.rack{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-bottom:12px}.rack button{height:52px;border-radius:12px;background:#222b37;border:1px solid #3d4a5b;display:flex;align-items:center;justify-content:center;gap:6px;font-size:18px;padding:0}.rack button:active{background:#33475a}.rack img{width:10px;height:32px}.rack b{color:#fff}
-.semaine{display:grid;grid-template-columns:repeat(7,1fr) 1.45fr;gap:5px;margin-bottom:14px}.semaine button{min-width:0;height:56px;border-radius:12px;background:#1b222c;border:1px solid #2c3643;padding:0;line-height:1.15;color:#a9b7c4}.semaine button span{display:block;font-size:15px}.semaine button b{font-size:18px;color:#dfe7ee}
+.rack{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-bottom:12px}.rack button{height:52px;border-radius:12px;background:#1c1f23;border:1px solid transparent;display:flex;align-items:center;justify-content:center;gap:6px;font-size:18px;padding:0}.rack button:active{background:#33475a}.rack img{width:10px;height:32px}.rack b{color:#fff}
+.semaine{display:grid;grid-template-columns:repeat(7,1fr) 1.45fr;gap:5px;margin-bottom:14px}.semaine button{min-width:0;height:56px;border-radius:12px;background:#16181b;border:1px solid transparent;padding:0;line-height:1.15;color:#a3a8af}.semaine button span{display:block;font-size:15px}.semaine button b{font-size:18px;color:#dfe7ee}
 .semaine .fait{background:#1c5367;border-color:#58d3f5}.semaine .fait span{color:#d5eef6}.semaine .fait b{color:#fff}.semaine .pr{background:#5c4712;border-color:#f2c54b}.semaine .pr span{color:#f7e6b5}.semaine .vu{outline:2px solid #fff;outline-offset:-1px}.semaine button:disabled{opacity:.45}
 .semaine .flamme{display:flex;align-items:center;justify-content:center;gap:3px;background:none;border:0}.flamme img{width:34px;height:34px}.semaine .flamme b{font-size:23px;color:#f2c54b}
-.tuiles{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:14px}.tuiles button{border-radius:16px;background:linear-gradient(#263140,#1a212b);border:1px solid #3d4a5b;padding:10px 6px 12px;min-width:0;text-align:center}.tuiles img{width:100%;height:92px;object-fit:contain}.tuiles b{display:block;font-size:17px;line-height:1.1;margin:6px 0 4px;color:#fff}.tuiles span{display:block}
-.bilanj{display:grid;grid-template-columns:1.4fr 1fr 1fr;margin-top:18px;border-radius:16px;background:#1b222c;border:1px solid #2c3643;padding:12px 6px;text-align:center}.bilanj b{display:block;font-size:27px;line-height:1.1}.bilanj+.cahier{margin-top:12px}
-.proche.seul{width:100%;margin-top:18px;border-radius:16px;background:#1b222c;border:1px solid #2c3643}
+.tuiles{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:14px}.tuiles button{border-radius:16px;background:linear-gradient(#263140,#1a212b);border:1px solid transparent;padding:10px 6px 12px;min-width:0;text-align:center}.tuiles img{width:100%;height:92px;object-fit:contain}.tuiles b{display:block;font-size:17px;line-height:1.1;margin:6px 0 4px;color:#fff}.tuiles span{display:block}
+.bilanj{display:grid;grid-template-columns:1.4fr 1fr 1fr;margin-top:18px;border-radius:16px;background:#16181b;border:1px solid transparent;padding:12px 6px;text-align:center}.bilanj b{display:block;font-size:27px;line-height:1.1}.bilanj+.cahier{margin-top:12px}
+.proche.seul{width:100%;margin-top:18px;border-radius:16px;background:#16181b;border:1px solid transparent}
 @media (prefers-reduced-motion:reduce){.barbell *{animation:none!important}}
 .btn.noter{position:sticky;bottom:8px;z-index:3}
 .page-haut{margin-bottom:10px}.semaine{margin-bottom:10px}#ecran .deroule{min-height:58px}
-.moi{display:flex;align-items:center;gap:16px;width:100%;margin-top:18px;padding:12px 16px 12px 10px;border-radius:16px;background:linear-gradient(100deg,#263140,#1a212b);border:1px solid #3d4a5b;text-align:left}.moi>img{height:168px;width:auto;flex:none}.moi>span{flex:1;min-width:0}.moi b{display:block;font-size:28px;line-height:1.1;margin:2px 0}.moi .sub{display:block}.moi .barre{margin:8px 0}
+.moi{display:flex;align-items:center;gap:16px;width:100%;margin-top:18px;padding:12px 16px 12px 10px;border-radius:16px;background:linear-gradient(100deg,#263140,#1a212b);border:1px solid transparent;text-align:left}.moi>img{height:168px;width:auto;flex:none}.moi>span{flex:1;min-width:0}.moi b{display:block;font-size:28px;line-height:1.1;margin:2px 0}.moi .sub{display:block}.moi .barre{margin:8px 0}
 .btn.noter{bottom:-18px}.cpts{margin:10px 0}.cpt{padding:8px 10px 10px}.cpt .val{font-size:48px;min-height:46px;margin:3px 0 6px}
 .page-haut .btn{min-height:46px;height:46px}.jour-titre{min-height:46px}
 @media (max-height:760px){.semaine button{height:48px}.semaine button span{font-size:14.5px}.cpt .pm button{height:46px}.cpt .val{font-size:42px;min-height:40px}.btn.noter{min-height:58px}#ecran .deroule{min-height:52px}.rack button{height:46px}}
+
+/* ================= v6 : guidé, et plus haut de gamme ================= */
+#fond{background:#0b0c0e}
+.btn{border:0;border-radius:18px;min-height:58px;font-size:19px;font-weight:600}.btn.plat{background:#1c1f23}.btn.petit{border-radius:14px;min-height:46px;font-size:17px}
+.btn.or{background:#e6c36f;color:#1d1503}.btn.rouge{background:#3a1519;color:#ffb3b3}
+.btn.noter{min-height:64px;font-size:21px;font-weight:700;border-radius:20px;box-shadow:0 10px 30px rgba(0,0,0,.55)}
+.chip{border:0;background:#1c1f23}.carte,.liens,.grp,.moi,.proche.seul,.bilanj{border:0!important;background:#16181b;border-radius:20px}
+.titre{font-weight:700;letter-spacing:-.01em}.moyen,.gros,.stat .v{font-family:'Barlow Condensed',var(--c);font-weight:700}.moyen{font-size:32px}
+input,select,textarea{border:0;background:#1c1f23;border-radius:14px}
+#onglets{background:#0b0c0e;border-top:1px solid #1c1f23}#onglets button.on{color:#fff}
+#fenetre{border:0;background:#121316;border-radius:28px 28px 0 0}#toast{border:0;background:#26292e;box-shadow:0 14px 44px rgba(0,0,0,.6);border-radius:22px}
+.lien{border-bottom-color:#22252a}.lien i,.exl .cy{color:#7d838b}.vig{width:58px;height:46px;object-fit:contain;flex:none}
+.barre{background:#2a2d32}.barre i{background:#58d3f5}
+.txt{min-height:46px;padding:0 6px;font-size:17px;font-weight:600;color:#c9ced4}.txt.large{display:block;width:100%;margin-top:8px}.deux{display:flex;justify-content:space-between;gap:8px;margin-top:8px}
+.fl{width:46px;height:46px;flex:none;font-size:34px;line-height:1;color:#c9ced4}
+.page-haut{gap:6px;margin:0 -6px 10px}.page-haut .jour-titre b{font-size:25px;font-weight:700}
+.nomex{flex:1;min-width:0;min-height:46px;text-align:left;display:flex;align-items:center;gap:9px}.nomex b{font-size:24px;font-weight:700;line-height:1.05}.nomex i{width:9px;height:9px;flex:none;border-right:2.5px solid #a3a8af;border-bottom:2.5px solid #a3a8af;transform:rotate(45deg) translate(-2px,-2px)}
+.pas{display:flex;gap:5px;padding-right:8px}.pas i{width:11px;height:11px;border-radius:50%;background:#2f3338}.pas i.on{background:#58d3f5}
+.semaine button{border:0;background:transparent;border-radius:14px}.semaine button span{color:#8f959c}.semaine .fait{background:#17353f}.semaine .pr{background:#3d3010}.semaine .vu{outline:0;box-shadow:inset 0 0 0 1.5px #8f959c}
+.sceau{border-radius:24px;background:linear-gradient(180deg,#1b1e22,#141518);padding:18px 16px 16px;margin-top:6px}.sceau .moyen{margin:2px 0 8px;font-size:34px}
+.jl{border-top-color:#26292e;font-weight:600}.sceau .bilanj{background:none;margin:6px 0 0;padding:0}
+.route{margin-top:10px}.et button{min-height:56px}.et>button{display:flex;align-items:center;gap:13px;width:100%;text-align:left}.et>button b{display:block;font-size:19px;line-height:1.1}.et>button .pt{display:block}
+.et u{width:26px;height:26px;border-radius:50%;box-shadow:inset 0 0 0 2px #454a51;flex:none;text-decoration:none;display:flex;align-items:center;justify-content:center;font-size:15px;font-weight:700}.et.la u{box-shadow:inset 0 0 0 7px #58d3f5}.et.fait u{background:#58d3f5;color:#0b0c0e;box-shadow:none}.et.fait>button b{color:#a3a8af}
+.et .faits{padding:0 0 8px 39px}.faits button,.cl .faits button{border:0;background:#26292e;border-radius:12px}.faits .pr{background:#3d3010;color:#ffdf8a}
+.cahier,.cl{border-color:#22252a}.cl b{font-size:19px}
+.cible{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;min-height:62px;text-align:left;padding:8px 14px;border-radius:18px;background:#16181b}.cible>span{display:block}.cible .pt{display:block;font-size:15px;line-height:1.2}.cible b{font-family:'Barlow Condensed',var(--c);font-size:27px;font-weight:700;line-height:1.05}.cible .dr{text-align:right;flex:none}.cible.ok{background:linear-gradient(90deg,#3d3010,#1d1a12)}.cible.ok b{color:#ffdf8a}.cible.neuf{min-height:0;font-size:16px;line-height:1.25}
+.plqs{display:flex;align-items:center;gap:10px;min-height:44px;margin-top:4px;font-size:16px}.plqs .txt{margin-left:auto;font-size:16px;min-height:44px}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:3px;padding:3px;border-radius:16px;background:#1c1f23}.seg.trois{grid-template-columns:repeat(3,1fr)}.seg button{min-height:50px;border-radius:13px;font-weight:600;font-size:18px;color:#c9ced4}.seg button.on{background:#f4f4f2;color:#0b0c0e}.seg.mini button{min-height:40px;padding:0 13px;font-size:16px}
+.barbell{border:0;background:radial-gradient(ellipse at 50% 38%,#23262b,#121316 72%);margin:0;height:148px;border-radius:22px}
+.barbell+.rack{margin-top:2px}.rack{display:flex;justify-content:space-between;gap:2px;margin-bottom:2px}.rack button{flex:1;height:86px;border:0;background:none;flex-direction:column;justify-content:flex-end;gap:5px;font-size:17px;padding-bottom:3px}.rack button:active{background:none;transform:translateY(-6px)}.rack img{width:13px;height:58px}.rack b{color:#dcdfe3;font-weight:600;line-height:1}
+.rack.libre{margin-top:8px}.rack .non{opacity:.55}.rack .non img{filter:grayscale(1) brightness(.5)}.rack .non b{text-decoration:line-through}
+.cpts{gap:0;margin:2px 0 10px;border-radius:22px;background:#16181b;position:relative}.roulette{text-align:center;padding-top:9px;min-width:0}.roulette+.roulette{border-left:1px solid #22252a}
+.fen{height:126px;overflow:hidden;touch-action:none;cursor:grab;-webkit-mask:linear-gradient(transparent,#000 34%,#000 66%,transparent);mask:linear-gradient(transparent,#000 34%,#000 66%,transparent)}
+.bande{margin-top:-50px;will-change:transform}.bande>*{display:block;width:100%;height:44px;line-height:44px;font-family:'Barlow Condensed',var(--c);font-size:27px;font-weight:600;color:#a3a8af}.bande .val{height:50px;line-height:50px;font-size:52px;font-weight:700;color:#fff}
+.tuiles button{border:0;background:#16181b;border-radius:20px}.moi>img{height:150px}
+.inter{background:#3a3e44}.badge{border-radius:10px}.jour.la{border:0!important;box-shadow:inset 0 0 0 2px #58d3f5}
+.deroule{border:0;background:#1c1f23;border-radius:18px}.deroule i{color:#a3a8af}.gl.la{background:#1f2226}
+@media (max-height:760px){.barbell{height:136px}.barbell .pl{height:100px}.barbell .fer{top:56px}.fen{height:112px}.bande{margin-top:-57px}.rack button{height:74px}.rack img{max-height:48px}.btn.noter{min-height:58px}}
+.roulette{padding-bottom:8px}.et .faits button{min-height:44px}
 </style>
 </head><body>
 <!--<bfb>-->
@@ -566,7 +605,7 @@ const GS = (typeof window !== 'undefined' ? (window.GS = window.GS || {}) : (glo
   G.tentatives = (e1, pasKg) => { const r = x => Math.round(x / pasKg) * pasKg; return [r(e1 * 0.91), r(e1 * 0.96), r(e1 * 1.0), r(e1 * 1.02)]; };
   // Disques par côté (barre olympique) ; renvoie la liste des disques d'un côté
   G.disques = (total, unite) => {
-    const barre = unite === 'lb' ? 45 : 20, D = unite === 'lb' ? [45, 35, 25, 10, 5, 2.5] : [25, 20, 15, 10, 5, 2.5, 1.25];
+    const gym = G.monGym && G.monGym(unite), barre = gym ? gym.barre : unite === 'lb' ? 45 : 20, D = gym ? gym.D : unite === 'lb' ? [45, 35, 25, 10, 5, 2.5] : [25, 20, 15, 10, 5, 2.5, 1.25];
     let cote = (total - barre) / 2; if (cote < 0) return null; const L = [];
     for (const d of D) while (cote >= d - 1e-6) { L.push(d); cote -= d; }
     return { L, reste: Math.round(cote * 100) / 100, barre };
@@ -1539,6 +1578,7 @@ tapis:quad isch/moll fess|course:quad isch/moll fess|velo:quad/isch moll|escalie
       ${ch('sexe', [['m', 'Homme'], ['f', 'Femme']])}
       <div><label class="lbl" for="cPc">${tf('Poids du corps')}</label><div class="pcl"><input id="cPc" type="number" inputmode="decimal" step="0.1" value="${esc(c.pcAff || '')}" placeholder="${c.unite === 'lb' ? '180' : '80'}">${ch('unite', [['kg', 'kg'], ['lb', 'lb']])}</div>
       <p class="sub pt" style="margin:8px 0 0">${tf('Certains exploits comparent ta force à ton poids. Il reste sur ton téléphone.')}</p></div>
+      <div><div class="lbl" style="margin-bottom:6px">${tf('Les plaques de ton gym')}</div><div class="seg trois">${[['lb', '45 lb'], ['kg', '20 kg'], ['2', 'Les deux']].map(([v, n]) => `<button data-k="plq" data-v="${v}" class="${(c.plq || c.unite) === v ? 'on' : ''}">${tf(n)}</button>`).join('')}</div></div>
       <button class="btn noter" data-go="fin">${tf('Ouvrir mon journal')}</button></div>`;
   }
   function explicationForce() {
@@ -1558,7 +1598,7 @@ tapis:quad isch/moll fess|course:quad isch/moll fess|velo:quad/isch moll|escalie
     if (b.dataset.go) {
       lireCal(); const pc = parseFloat(String(cal.pcAff || '').replace(',', '.')), kg = cal.unite === 'lb' ? pc / G.KG_LB : pc;
       if (!(kg >= 30 && kg <= 250)) return toast(tf('Entre ton poids du corps.'));
-      E.calib = { pseudo: '', sexe: cal.sexe, pc: Math.round(kg * 10) / 10, unite: cal.unite, repos: 2, debut: maint() };
+      E.calib = { pseudo: '', sexe: cal.sexe, pc: Math.round(kg * 10) / 10, unite: cal.plq && cal.plq !== '2' ? cal.plq : cal.unite, repos: 2, debut: maint() }; E.deuxUnites = cal.plq === '2'; E.plaques = {};
       E.pcHist.push({ t: maint(), kg: E.calib.pc }); sauver(); barre(); aller('seance'); vib(20);
     }
   });
@@ -1653,9 +1693,110 @@ tapis:quad isch/moll fess|course:quad isch/moll fess|velo:quad/isch moll|escalie
     const kg = pr ? pr.kg : pi && pi.p.kg != null ? pi.p.kg : d ? d.kg : null, avant = der[n] || der[der.length - 1];
     const reps = pr ? pr.reps : pi && !pi.p.amrap ? (avant && !pi.p.monte ? Math.max(pi.p.r1, Math.min(pi.p.r2, avant.reps)) : pi.p.r1) : d ? d.reps : 8;
     cur = { v: X.sanspoids ? 0 : kg != null ? arrondi(aff(kg)) : X.pdc ? 0 : X.halt ? (U() === 'lb' ? 20 : 10) : U() === 'lb' ? 45 : 20, reps, rpe: 0, ech: false };
+    const c = !pi && !pr && !jourVu && cibleDe(id); if (c) { cur.v = X.sanspoids ? 0 : arrondi(aff(c.kg)); cur.reps = c.reps; }
+    if (!d && !pr && !pi && X.barre) cur.v = maBarre(U());
   }
-  const compteur = (lab, val, a, m) => `<div class="cpt"><div class="lbl">${lab}</div><button class="val" data-a="${a}">${val}</button><div class="pm"><button data-a="${m}-" aria-label="−">−</button><button data-a="${m}+" aria-label="+">+</button></div></div>`;
+  const valRoue = (m, i) => { const X = G.exo(exoCourant); return m === 'p' ? arrondi(Math.max(0, cur.v + i * pas())) : m === 'k' ? Math.round(((cur.km || 0) + i * 0.5) * 10) / 10 : cur.reps + i * (X.cardio ? 5 : 1); };
+  const maxRoue = m => m === 'p' ? Math.floor(aff(G.exo(exoCourant).barre ? MAXKG : 1000)) : m === 'k' ? 500 : 200;
+  const bandeRoue = m => [-2, -1, 0, 1, 2].map(i => { const brut = m === 'p' ? cur.v + i * pas() : valRoue(m, i), hors = brut < (m === 'r' ? 1 : 0) || brut > maxRoue(m), v = hors ? '' : nf(valRoue(m, i), 2); return i === 0 ? `<button class="val" data-a="${{ p: 'saisirPoids', r: 'saisirReps', k: 'saisirKm' }[m]}">${nf(valRoue(m, 0), 2)}</button>` : Math.abs(i) === 1 ? `<button data-a="${m}${i > 0 ? '+' : '-'}" aria-label="${i > 0 ? '+' : '−'}">${v}</button>` : `<span>${v}</span>`; }).join('');
+  const compteur = (lab, val, a, m) => `<div class="roulette"><div class="lbl">${lab}</div><div class="fen" data-roue="${m}"><div class="bande">${bandeRoue(m)}</div></div></div>`;
+  function tourner(m, dir) {
+    const v = m === 'p' ? cur.v + dir * pas() : valRoue(m, dir); if (v < (m === 'r' ? 1 : 0) || v > maxRoue(m)) return false;
+    if (m === 'p') cur.v = arrondi(v); else if (m === 'k') cur.km = v; else cur.reps = v; vib(4);
+    const f = document.querySelector(`[data-roue="${m}"] .bande`); if (f) f.innerHTML = bandeRoue(m);
+    const z = $('#zoneBarre'); if (m === 'p' && z) z.innerHTML = barreVue(exoCourant, G.exo(exoCourant)); majCible(); return true;
+  }
+  // glisser le doigt sur un chiffre le fait défiler, avec de l'élan
+  let roueGlisse = false;
+  document.addEventListener('pointerdown', ev => {
+    const f = ev.target.closest && ev.target.closest('[data-roue]'); if (!f || !cur) return; const m = f.dataset.roue, H = 44; let y0 = ev.clientY, reste = 0, bouge = false, vit = 0, t0 = performance.now(); roueGlisse = false;
+    const pose = () => { const b = f.querySelector('.bande'); if (b) b.style.transform = `translateY(${reste}px)`; };
+    const avance = d => { reste += d; while (Math.abs(reste) >= H / 2) { const s = reste > 0 ? -1 : 1; if (!tourner(m, s)) { reste = Math.max(-H / 2 + 1, Math.min(H / 2 - 1, reste)); vit = 0; break; } reste += s * H; } pose(); };
+    const mv = e => { const d = e.clientY - y0; if (!bouge) { if (Math.abs(d) < 6) return; bouge = roueGlisse = true; } const t = performance.now(); vit = 0.6 * vit + 0.4 * d / Math.max(1, t - t0); t0 = t; y0 = e.clientY; avance(d); };
+    const up = () => { removeEventListener('pointermove', mv); removeEventListener('pointerup', up); removeEventListener('pointercancel', up); if (!bouge) return; if (performance.now() - t0 > 80) vit = 0; vit = Math.max(-2.2, Math.min(2.2, vit)); let td = performance.now();
+      const pas1 = () => { if (!f.isConnected) return; const n = performance.now(), dt = Math.min(40, n - td); td = n; if (Math.abs(vit) > 0.05) { avance(vit * dt); vit *= Math.pow(0.994, dt); } else { reste *= 0.6; if (Math.abs(reste) < 0.6) { reste = 0; pose(); return; } pose(); } requestAnimationFrame(pas1); }; requestAnimationFrame(pas1); setTimeout(() => { roueGlisse = false; }, 60); };
+    addEventListener('pointermove', mv); addEventListener('pointerup', up); addEventListener('pointercancel', up);
+  });
+  document.addEventListener('click', ev => { if (roueGlisse) { roueGlisse = false; ev.stopPropagation(); ev.preventDefault(); } }, true);
+
+  // ============================================================ LE GUIDE : quoi soulever, quoi faire après
+  const DEPARTS = { squat: ['squat', 'presse', 'legcurl', 'mollets'], bench: ['bench', 'incline', 'laterales', 'poulie'], deadlift: ['deadlift', 'row', 'tirage', 'curl'] };
+  const SUITE = { squat: ['presse', 'legcurl', 'legext', 'mollets'], bench: ['incline', 'dips', 'laterales', 'poulie'], deadlift: ['row', 'tirage', 'legcurl', 'facepull'], ohp: ['laterales', 'dips', 'facepull', 'poulie'], row: ['tirage', 'facepull', 'curl', 'marteau'], presse: ['legcurl', 'legext', 'mollets', 'bulgare'], incline: ['dips', 'laterales', 'poulie', 'facepull'], hipthrust: ['rdl', 'bulgare', 'abducteurs', 'legcurl'] };
+  const vrais = L => L.filter(s => !s.ech);
+  function dernierJour(ex, avecAuj) { const auj = G.jour(maint()), L = vrais(E.sets).filter(s => s.ex === ex && (avecAuj || G.jour(s.t) !== auj)); if (!L.length) return []; const j = G.jour(Math.max(...L.map(s => s.t))); return L.filter(s => G.jour(s.t) === j); }
+  const nBut = ex => G.exo(ex).cardio ? 1 : Math.max(2, Math.min(6, dernierJour(ex).length || 3));
+  // la cible du jour : un tout petit peu plus que la dernière fois (barre : le poids monte ; le reste : les répétitions, puis le poids)
+  function cibleDe(ex, avecAuj) {
+    const X = G.exo(ex); if (X.cardio) return null; const L = dernierJour(ex, avecAuj); if (!L.length) return null;
+    const top = L.reduce((a, s) => (X.sanspoids ? s.reps > a.reps : G.e1rm(s.kg, s.reps) > G.e1rm(a.kg, a.reps)) ? s : a), pause = maint() - top.t > 21 * G.JOUR;
+    let kg = top.kg, reps = top.reps; const p = U() === 'lb' ? 5 : X.halt ? 2 : 2.5;
+    if (pause) { /* retour après 3 semaines : on reprend où on était */ } else if (X.barre && X.cat === 'pl') kg = versKg(Math.round((aff(kg) + p) / p) * p); else if (X.sanspoids || (X.pdc && !kg) || reps < 12) reps++; else { kg = versKg(Math.round((aff(kg) + p) / p) * p); reps = 8; }
+    return { kg: Math.round(kg * 100) / 100, reps, avant: top, pause };
+  }
+  const texteCharge = (ex, kg, reps) => { const X = G.exo(ex); return X.sanspoids || (X.pdc && !kg) ? tf('{n} répétitions', { n: reps }) : poids(kg) + ' × ' + reps; };
+  const atteinte = (c, L) => L.some(s => s.kg >= c.kg - 0.3 && s.reps >= c.reps);
+  function parcoursPour(ex) {
+    const j = {}; vrais(E.sets).forEach(s => { const k = G.jour(s.t); (j[k] = j[k] || []).push(s); }); const auj = G.jour(maint());
+    for (const k of Object.keys(j).filter(x => x !== auj).sort().reverse()) { const L = [...new Set(j[k].sort((a, b) => a.t - b.t).map(s => s.ex))]; if (L[0] === ex && L.length > 1) return L; }
+    return DEPARTS[ex] || [ex, ...(SUITE[ex] || ['row', 'laterales', 'curl']).filter(x => x !== ex).slice(0, 3)];
+  }
+  // la séance proposée : celle que tu n'as pas faite depuis le plus longtemps
+  function seanceProposee() {
+    const auj = G.jnum(G.jour(maint())), vu = {}, j = {}; vrais(E.sets).forEach(s => { const k = G.jour(s.t); if (!j[k] || s.t < j[k].t) j[k] = s; });
+    for (const k in j) { const d = auj - G.jnum(k); if (d > 0 && d <= 45 && !G.exo(j[k].ex).cardio) vu[j[k].ex] = Math.min(vu[j[k].ex] == null ? 999 : vu[j[k].ex], d); }
+    const T3 = ['squat', 'bench', 'deadlift'], F = Object.keys(vu); if (!F.length) return { ex: 'squat', d: null };
+    const jamais = T3.filter(x => vu[x] == null); if (F.length < 3 && F.every(x => T3.includes(x)) && jamais.length) return { ex: jamais[0], d: null };
+    const ex = F.sort((a, b) => vu[b] - vu[a])[0]; return { ex, d: vu[ex] };
+  }
+  function itemsJour() {
+    const auj = G.jour(maint()), page = seanceDuJour(), P = E.parcours && E.parcours.j === auj ? E.parcours.L : [];
+    return [...new Set([...P, ...page.map(s => s.ex)])].map(ex => { const faits = page.filter(s => s.ex === ex); return { ex, faits, n: vrais(faits).length, but: nBut(ex) }; });
+  }
+  const suivantDe = id => { const L = itemsJour(), i = L.findIndex(x => x.ex === id), O = [...L.slice(i + 1), ...L.slice(0, Math.max(0, i))]; const x = O.find(y => !y.n && y.ex !== id); return x ? x.ex : null; };
+  function ouvrirExo(ex) { exoCourant = ex; cur = null; prFlash = null; garderExo = true; jourVu = 0; fermer(); if (onglet !== 'seance') { onglet = 'seance'; barre(); } vib(10); seance(); $('#ecran').scrollTo({ top: 0, behavior: 'instant' }); }
+  function commencer(ex) { E.parcours = { j: G.jour(maint()), L: parcoursPour(ex) }; E.finiLe = null; sauver(); ouvrirExo(E.parcours.L[0]); }
+  function fenSuite() {
+    const faits = itemsJour().map(x => x.ex), id = exoCourant || faits[faits.length - 1], L = [...(SUITE[id] || []), ...(SUITE[faits[0]] || []), 'laterales', 'curl', 'facepull', 'mollets'].filter((x, i, A) => A.indexOf(x) === i && !faits.includes(x)).slice(0, 3);
+    fenetre(`<div class="titre">${tf('Et maintenant ?')}</div><p class="sub" style="margin:-6px 0 12px">${tf('Ça va bien avec ce que tu viens de faire.')}</p><div class="liens" style="margin-top:0">${L.map(x => { const c = cibleDe(x); return `<button class="lien" data-va="${x}"><img src="${imgExo(x)}" alt="" class="vig"><span><b>${esc(nomExo(x))}</b><span class="sub pt">${c ? tf('Cible : {c}', { c: texteCharge(x, c.kg, c.reps) }) : tf('Première fois')}</span></span><i>›</i></button>`; }).join('')}</div>
+      <button class="btn plat" style="margin-top:14px" data-a="changer">${tf('Choisir un autre exercice')}</button><button class="btn" style="margin-top:10px" data-a="terminer">${tf('Terminer la séance')}</button>`);
+  }
+  function cibleVue(id, moi) {
+    const X = G.exo(id); if (X.cardio || jourVu) return ''; const c = cibleDe(id);
+    if (!c) return `<div class="cible neuf"><span class="sub">${tf('Première fois. Note ce que tu fais : la prochaine fois, je te donne une cible.')}</span></div>`;
+    const ok = atteinte(c, vrais(moi)); return `<button class="cible ${ok ? 'ok' : ''}" data-a="cible"><span><span class="sub pt">${ok ? tf('Cible battue') : c.pause ? tf('Reprends où tu étais') : tf('À battre aujourd\'hui')}</span><b>${texteCharge(id, c.kg, c.reps)}</b></span><span class="sub pt dr">${tf('Dernière fois')}<br>${texteCharge(id, c.avant.kg, c.avant.reps)}</span></button>`;
+  }
+  function majCible() { const b = document.querySelector('.noter[data-a="valider"]'); if (b) b.innerHTML = texteNoter(); }
+  const texteNoter = () => { const X = G.exo(exoCourant); return cur.ech ? tf('Noter l\'échauffement') : tf('Noter la série'); };
+  // la progression sur cet exercice + le succès le plus proche
+  function progresExo(id) {
+    const X = G.exo(id); if (X.cardio) return ''; const J = {}; vrais(E.sets).forEach(s => { if (s.ex === id) { const k = G.jour(s.t), v = X.sanspoids ? s.reps : G.e1rm(s.kg, s.reps); J[k] = Math.max(J[k] || 0, v); } });
+    const pts = Object.entries(J).sort(); let h = '';
+    const R = G.EXPLOITS.filter(x => x.id.startsWith('r-' + id + '-') && !E.exploits[x.id]).map(x => ({ x, a: avanceEx(x) })).filter(y => y.a).sort((a, b) => a.a[1] - b.a[1])[0];
+    if (R && R.a[0] > 0) h += `<button class="lien proche seul" data-exp="${R.x.id}"><img src="${imgMed(R.x.img)}" alt=""><span><span class="sub pt">${tf('Prochain exploit')}</span><b>${esc(titreEx(R.x))}</b><span class="barre" style="max-width:none;display:block"><i style="width:${Math.min(99, Math.round(R.a[0] / R.a[1] * 100))}%"></i></span><span class="sub pt">${tf('Encore {p} sur ton max estimé', { p: poids(Math.max(0, (R.a[1] - R.a[0]) * E.calib.pc)) })}</span></span></button>`;
+    if (pts.length > 1 && !X.sanspoids) { const d = pts[pts.length - 1][1] - pts[0][1], sem = Math.max(1, Math.round((G.jnum(pts[pts.length - 1][0]) - G.jnum(pts[0][0])) / 7)); h += `<div class="carte" style="margin-top:12px"><div class="lbl">${tf('Ton max estimé')}</div><div class="moyen">${poids(pts[pts.length - 1][1])} ${d > 0.4 ? `<span class="vert" style="font-size:18px">+${poids(d)} ${sem === 1 ? tf('en 1 semaine') : tf('en {n} semaines', { n: sem })}</span>` : ''}</div>${courbe(pts.slice(-20))}</div>`; }
+    return h;
+  }
   // la barre se charge en direct : seules les plaques qui changent bougent
+  const TOUTES = { kg: [25, 20, 15, 10, 5, 2.5, 1.25], lb: [45, 35, 25, 10, 5, 2.5] }, BARRES = { kg: [20, 15], lb: [45, 35] };
+  const mesPlaques = u => (E.plaques && E.plaques[u]) || (u === 'lb' ? [45, 25, 10, 5, 2.5] : [20, 15, 10, 5, 2.5, 1.25]);
+  const maBarre = u => (E.plaques && E.plaques['b' + u]) || (u === 'lb' ? 45 : 20);
+  G.monGym = u => ({ D: mesPlaques(u), barre: maBarre(u) });
+  const MAXKG = 600, groupes = L => { const o = []; L.forEach(x => { const d = o[o.length - 1]; if (d && d[0] === x) d[1]++; else o.push([x, 1]); }); return o.map(([x, n]) => (n > 1 ? n + ' × ' : '') + nf(x, 2)).join(' + '); };
+  const surPas = kg => Math.round(aff(kg) / pas()) * pas();
+  function changerUnite(u) { if (u === U()) return; const kg = cur ? versKg(cur.v) : 0; E.calib.unite = u; if (cur && !G.exo(exoCourant).cardio) cur.v = surPas(kg); barreAv = { ex: null, L: [] }; sauver(); vib(10); }
+  function fenPlaques() {
+    const choix = E.deuxUnites ? '2' : U(), us = E.deuxUnites ? ['lb', 'kg'] : [U()];
+    fenetre(`<div class="titre">${tf('Les plaques de ton gym')}</div><div class="seg trois">${[['lb', '45 lb'], ['kg', '20 kg'], ['2', 'Les deux']].map(([k, n]) => `<button data-pq="u${k}" class="${choix === k ? 'on' : ''}">${tf(n)}</button>`).join('')}</div>
+      ${us.map(u => `<div class="lbl" style="margin-top:20px">${tf('Plaques disponibles')} (${u})</div><div class="rack libre">${TOUTES[u].map(x => `<button data-pq="${u}:${x}" class="${mesPlaques(u).includes(x) ? '' : 'non'}" aria-pressed="${mesPlaques(u).includes(x)}"><img src="${IMG['plaque-' + PLAQ[u][x][0]]}" alt="" style="height:${Math.round(PLAQ[u][x][1] * 58)}px"><b>${nf(x, 2)}</b></button>`).join('')}</div>
+      <div class="lbl" style="margin-top:14px">${tf('Poids de la barre')} (${u})</div><div class="seg">${BARRES[u].map(x => `<button data-pq="${u}b${x}" class="${maBarre(u) === x ? 'on' : ''}">${x} ${u}</button>`).join('')}</div>`).join('')}
+      <button class="btn" style="margin-top:22px" data-pq="ok">${tf('C\'est bon')}</button>`);
+    $('#fenetre').onclick = ev => { const b = ev.target.closest('[data-pq]'); if (!b) return; const k = b.dataset.pq; E.plaques = E.plaques || {};
+      if (k === 'ok') { $('#fenetre').onclick = null; fermer(); return onglet === 'seance' ? seance() : onglet === 'profil' ? profil() : 0; }
+      if (k[0] === 'u') { E.deuxUnites = k === 'u2'; if (k !== 'u2') changerUnite(k.slice(1)); }
+      else if (k.includes(':')) { const [u, x] = k.split(':'), L = mesPlaques(u), N = L.includes(+x) ? L.filter(y => y !== +x) : [...L, +x].sort((a, b) => b - a); if (!N.length) return; E.plaques[u] = N; }
+      else { const u = k.slice(0, 2); E.plaques['b' + u] = +k.slice(3); }
+      vib(8); sauver(); fenPlaques(); };
+  }
   const PLAQ = { kg: { 25: ['rouge', 1, 19], 20: ['bleu', 1, 18], 15: ['jaune', 0.9, 16], 10: ['vert', 0.78, 14], 5: ['blanc', 0.58, 12], 2.5: ['noir', 0.46, 10], 1.25: ['blanc', 0.36, 8] }, lb: { 45: ['bleu', 1, 19], 35: ['jaune', 0.9, 17], 25: ['vert', 0.78, 15], 10: ['blanc', 0.6, 12], 5: ['noir', 0.46, 10], 2.5: ['blanc', 0.36, 8] } };
   let barreAv = { ex: null, L: [] }, barreFx = '';
   function barreVue(id, X) {
@@ -1664,8 +1805,9 @@ tapis:quad isch/moll fess|course:quad isch/moll fess|velo:quad/isch moll|escalie
     const larg = L.reduce((a, x) => a + P[x][2], 0), z = Math.min(1, 100 / Math.max(1, larg)), pl = (x, c, i) => `<img class="${c}" src="${IMG['plaque-' + P[x][0]]}" alt="" style="height:${Math.round(P[x][1] * 100)}%;width:${(P[x][2] * z).toFixed(1)}px;animation-delay:${i * 70}ms">`;
     const cote = c => `<div class="pl ${c}">${L.map((x, i) => pl(x, i >= k ? 'neuve' : '', Math.max(0, i - k))).join('')}${av.slice(k).map(x => pl(x, 'part', 0)).join('')}</div>`;
     barreAv = { ex: id, L }; const fx = barreFx; barreFx = '';
-    return `<button class="barbell ${fx}" data-a="plaqueMoins" aria-label="${tf('Retirer une plaque')}"><span class="fer"><img src="${IMG['barre-g']}" alt=""><i style="background-image:url(${IMG['barre-m']})"></i><img src="${IMG['barre-d']}" alt=""></span>${cote('g')}${cote('d')}<span class="cotes">${L.length ? tf('Par côté : {d}', { d: L.map(x => nf(x, 2)).join(' + ') }) : tf('Barre vide')}</span></button>
-      <div class="rack">${(U() === 'lb' ? [45, 25, 10, 5, 2.5] : [25, 20, 10, 5, 2.5]).map(x => `<button data-plaque="${x}" aria-label="${tf('Ajouter {x} de chaque côté', { x: x + ' ' + U() })}"><img src="${IMG['plaque-' + P[x][0]]}" alt=""><b>+${nf(x, 1)}</b></button>`).join('')}</div>`;
+    const haut = `<div class="plqs"><span class="sub">${tf('Plaques')}</span>${E.deuxUnites ? `<div class="seg mini">${['lb', 'kg'].map(u => `<button data-gymu="${u}" class="${U() === u ? 'on' : ''}">${u === 'lb' ? '45 lb' : '20 kg'}</button>`).join('')}</div>` : ''}<button class="txt" data-a="plaques">${E.deuxUnites ? tf('Modifier') : U() === 'lb' ? tf('En lb · Modifier') : tf('En kg · Modifier')}</button></div>`;
+    return `${haut}<button class="barbell ${fx}" data-a="plaqueMoins" aria-label="${tf('Retirer une plaque')}"><span class="fer"><img src="${IMG['barre-g']}" alt=""><i style="background-image:url(${IMG['barre-m']})"></i><img src="${IMG['barre-d']}" alt=""></span>${cote('g')}${cote('d')}<span class="cotes">${L.length ? tf('Par côté : {d}', { d: groupes(L) }) : tf('Barre vide')}</span></button>
+      <div class="rack">${mesPlaques(U()).slice(0, 6).map(x => `<button data-plaque="${x}" aria-label="${tf('Ajouter {x} de chaque côté', { x: x + ' ' + U() })}"><img src="${IMG['plaque-' + P[x][0]]}" alt="" style="height:${Math.round(P[x][1] * 58)}px"><b>${nf(x, 2)}</b></button>`).join('')}</div>`;
   }
   // la semaine en un coup d'œil + la série de jours
   function semaineVue() {
@@ -1676,10 +1818,6 @@ tapis:quad isch/moll fess|course:quad isch/moll fess|velo:quad/isch moll|escalie
   function prochainVue() {
     const p1 = G.EXPLOITS.find(x => x.id === 'q-1'), y = prochesEx(1)[0] || (p1 && !E.exploits['q-1'] ? { x: p1, f: 0 } : null); if (!y) return '';
     return `<button class="lien proche seul" data-exp="${y.x.id}"><img src="${imgMed(y.x.img)}" alt=""><span><span class="sub pt">${tf('Prochain exploit')}</span><b>${esc(titreEx(y.x))}</b><span class="barre" style="max-width:none;display:block"><i style="width:${Math.round(y.f * 100)}%"></i></span></span></button>`;
-  }
-  function raccourcis() {
-    const rec = [...new Set([...E.sets].sort((a, b) => b.t - a.t).map(s => s.ex))].filter(x => !['squat', 'bench', 'deadlift'].includes(x)).slice(0, 4);
-    return `<div class="tuiles">${['squat', 'bench', 'deadlift'].map(x => { const d = E.dernier[x]; return `<button data-ex="${x}"><img src="${IMG['eq-' + x]}" alt=""><b>${esc(nomExo(x))}</b><span class="sub pt">${d ? poids(d.kg) + ' × ' + d.reps : '&nbsp;'}</span></button>`; }).join('')}</div>${rec.length ? `<div class="chips" style="margin-top:12px">${rec.map(x => `<button class="chip" data-ex="${esc(x)}">${esc(nomExo(x))}</button>`).join('')}</div>` : ''}`;
   }
   function moiVue() {
     const c = E.calib, p = ST.pal; return `<button class="moi" data-a="moi"><img src="${corps(c.sexe, p.p)}" alt=""><span><span class="sub pt">${tf('Ton palier de force')}</span><b class="${p.p >= 5 ? 'or' : 'cy'}">${esc(nomPalier(p.p, p.n))}</b><span class="barre ${p.p >= 5 ? 'or' : ''}" style="max-width:none;display:block"><i style="width:${ST.t3 ? Math.round(p.frac * 100) : 0}%"></i></span><span class="sub pt">${ST.t3 ? tf('Force : {r} × ton poids', { r: nf(ST.ratio, 2) }) : tf('Note un squat, un bench ou un deadlift pour monter.')}</span></span></button>`;
@@ -1698,19 +1836,39 @@ tapis:quad isch/moll fess|course:quad isch/moll fess|velo:quad/isch moll|escalie
   function journal() {
     const t = jourVu ? tJour() : maint(), cle = G.jour(t), page = E.sets.filter(s => G.jour(s.t) === cle).sort((a, b) => a.t - b.t);
     if (cleGym !== cle) { if (!garderExo) { exoCourant = null; prFlash = null; } cur = null; cleGym = cle; } garderExo = false;
-    if (!exoCourant && page.length && !jourVu) { exoCourant = page[page.length - 1].ex; cur = null; }
-    const id = exoCourant, X = id ? G.exo(id) : null, ordre = [...new Set(page.map(s => s.ex))], der = id ? derniersDe(id) : [], moi = id ? { faits: page.filter(s => s.ex === id) } : null, n = moi ? moi.faits.filter(s => !s.ech).length : 0;
-    if (id && !cur) preparer(id, moi, null, n, der);
+    exoCourant ? ecranExo(page) : accueilJour(page, t);
+  }
+  const lignesCahier = (page, ordre) => `<div class="cahier">${ordre.map(ex => `<div class="cl"><b>${esc(nomExo(ex))}</b><div class="faits">${page.filter(s => s.ex === ex).map(s => `<button data-modif="${s.id}" class="${s.pr ? 'pr' : ''} ${s.ech ? 'ech' : ''}">${texteSerie(s)}</button>`).join('')}</div></div>`).join('')}</div>`;
+  function accueilJour(page, t) {
     const jourTxt = jourVu === 0 ? T('Aujourd\'hui') : jourVu === 1 ? T('Hier') : new Date(t).toLocaleDateString(langueDate(), { weekday: 'long' }), d = new Date(t).toLocaleDateString(langueDate(), { day: 'numeric', month: 'long' });
-    $('#ecran').innerHTML = `<div class="page-haut"><button class="btn plat petit" data-a="jourAvant" aria-label="${tf('Jour précédent')}">‹</button><button class="jour-titre" data-a="ouvrirCal"><b>${esc(jourTxt)}</b><span class="sub">${esc(d)}</span></button><button class="btn plat petit" data-a="jourApres" aria-label="${tf('Jour suivant')}" ${jourVu ? '' : 'style="visibility:hidden"'}>›</button></div>
-      ${semaineVue()}
-      <button class="deroule ${id ? '' : 'vide'}" data-a="changer"><span>${id ? esc(nomExo(id)) : tf('Choisis ton exercice')}</span><i>▾</i></button>
-      ${id ? `${barreVue(id, X)}${compteurs(X)}<button class="btn noter" data-a="valider">${cur.ech ? tf('Noter l\'échauffement') : tf('Noter la série')}</button>
-        ${der.length && !X.cardio && !jourVu ? `<div class="sub avant">${tf('Dernière fois')} : ${X.sanspoids || (X.pdc && !der[0].kg) ? '' : poids(Math.max(...der.map(s => s.kg))) + ' × '}${der.slice(0, 6).map(s => s.reps).join(', ')}</div>` : ''}
-        ${mod('plus') ? `<button class="plus" data-a="plus">${E.plus ? tf('Moins d\'options') : tf('Plus d\'options')} <i>${E.plus ? '▴' : '▾'}</i></button>${E.plus ? optionsSaisie(id, X, !!X.cardio, X.barre && !X.cardio ? G.disques(cur.v, U()) : null, null, n) : ''}` : ''}` : raccourcis()}
+    const auj = G.jour(maint()), fini = !jourVu && E.finiLe === auj && page.length, L = jourVu ? [] : itemsJour(), enCours = !jourVu && L.length && !fini, ordre = [...new Set(page.map(s => s.ex))];
+    let h = `<div class="page-haut"><button class="fl" data-a="jourAvant" aria-label="${tf('Jour précédent')}">‹</button><button class="jour-titre" data-a="ouvrirCal"><b>${esc(jourTxt)}</b><span class="sub">${esc(d)}</span></button><button class="fl" data-a="jourApres" aria-label="${tf('Jour suivant')}" ${jourVu ? '' : 'style="visibility:hidden"'}>›</button></div>${semaineVue()}`;
+    if (jourVu) h += `${page.length ? bilanJour(page) + lignesCahier(page, ordre) : `<p class="vide-page sub">${tf('Rien de noté ce jour-là.')}</p>`}<button class="btn plat" style="margin-top:14px" data-a="changer">${tf('Ajouter un exercice')}</button>`;
+    else if (enCours) {
+      const pro = L.find(x => x.n && x.n < x.but) || L.find(x => !x.n), nF = L.filter(x => x.n >= x.but).length;
+      h += `<div class="sceau"><div class="sub">${tf('Séance en cours')}</div><div class="moyen">${tf('Exercices : {a} sur {b}', { a: nF, b: L.length })}</div><div class="barre" style="max-width:none"><i style="width:${Math.round(L.reduce((a, x) => a + Math.min(1, x.n / x.but), 0) / L.length * 100)}%"></i></div>
+        <div class="route">${L.map(x => { const c = cibleDe(x.ex); return `<div class="et ${x.n >= x.but ? 'fait' : x === pro ? 'la' : ''}"><button data-ex="${esc(x.ex)}"><u>${x.n >= x.but ? '✓' : ''}</u><span><b>${esc(nomExo(x.ex))}</b><span class="sub pt">${x.n ? tf('Séries : {a} sur {b}', { a: x.n, b: x.but }) : c ? tf('Cible : {c}', { c: texteCharge(x.ex, c.kg, c.reps) }) : tf('Première fois')}</span></span></button>${x.faits.length ? `<div class="faits">${x.faits.map(s => `<button data-modif="${s.id}" class="${s.pr ? 'pr' : ''} ${s.ech ? 'ech' : ''}">${texteSerie(s)}</button>`).join('')}</div>` : ''}</div>`; }).join('')}</div></div>
+        ${pro ? `<button class="btn noter" data-ex="${esc(pro.ex)}">${pro.n ? tf('Continuer') : tf('Suivant')} : ${esc(nomExo(pro.ex))}</button>` : `<button class="btn noter" data-a="terminer">${tf('Terminer la séance')}</button>`}
+        <div class="deux"><button class="txt" data-a="changer">${tf('Ajouter un exercice')}</button>${pro && page.length ? `<button class="txt" data-a="terminer">${tf('Terminer la séance')}</button>` : ''}</div>`;
+    } else {
+      if (fini) { const N = ordre.map(ex => [ex, cibleDe(ex, true)]).filter(x => x[1]); h += `<div class="sceau"><div class="moyen or">${tf('Séance terminée')}</div>${bilanJour(page)}${N.length ? `<div class="sub" style="margin:16px 0 2px">${tf('Ta cible la prochaine fois')}</div>${N.map(([ex, c]) => `<div class="jl"><span>${esc(nomExo(ex))}</span><span>${texteCharge(ex, c.kg, c.reps)}</span></div>`).join('')}` : ''}</div>`; }
+      const S = seanceProposee(), P = parcoursPour(S.ex);
+      if (!fini) h += `<div class="sceau"><div class="sub">${S.d == null ? tf('Séance proposée') : S.d === 1 ? tf('Séance proposée · faite hier') : tf('Séance proposée · faite il y a {n} jours', { n: S.d })}</div><div class="moyen">${esc(nomExo(S.ex))}</div>${P.slice(0, 5).map(ex => { const c = cibleDe(ex); return `<div class="jl"><span>${esc(nomExo(ex))}</span><span class="${c ? '' : 'sub'}">${c ? texteCharge(ex, c.kg, c.reps) : tf('Première fois')}</span></div>`; }).join('')}<button class="btn" style="margin-top:14px" data-depart="${esc(S.ex)}">${tf('Commencer')}</button></div>`;
+      h += `<div class="st">${fini ? tf('Refaire une séance') : tf('Ou choisis')}</div><div class="tuiles">${['squat', 'bench', 'deadlift'].map(x => { const e = E.dernier[x]; return `<button data-depart="${x}"><img src="${IMG['eq-' + x]}" alt=""><b>${esc(nomExo(x))}</b><span class="sub pt">${e ? poids(e.kg) + ' × ' + e.reps : '&nbsp;'}</span></button>`; }).join('')}</div><button class="btn plat" style="margin-top:12px" data-a="changer">${tf('Un seul exercice')}</button>${moiVue()}`;
+    }
+    $('#ecran').innerHTML = h + (jourVu ? '' : prochainVue());
+  }
+  function ecranExo(page) {
+    const id = exoCourant, X = G.exo(id), faits = page.filter(s => s.ex === id), n = vrais(faits).length, but = jourVu ? 0 : nBut(id), der = derniersDe(id), plein = !jourVu && n >= but, suiv = jourVu ? null : suivantDe(id);
+    if (!cur) preparer(id, { faits }, null, n, der);
+    if (!E.plaques && X.barre) { E.plaques = {}; sauver(); setTimeout(fenPlaques, 250); }
+    const autre = suiv ? `${tf('Suivant')} : ${esc(nomExo(suiv))}` : tf('Exercice suivant');
+    $('#ecran').innerHTML = `<div class="page-haut"><button class="fl" data-a="retourJour" aria-label="${tf('Retour')}">‹</button><button class="nomex" data-a="changer"><b>${esc(nomExo(id))}</b><i></i></button>${but ? `<span class="pas" aria-label="${tf('Séries : {a} sur {b}', { a: n, b: but })}">${[...Array(Math.max(but, Math.min(n, 8)))].map((_, i) => `<i class="${i < n ? 'on' : ''}"></i>`).join('')}</span>` : '<span class="fl"></span>'}</div>
+      ${cibleVue(id, faits)}<div id="zoneBarre">${barreVue(id, X)}</div>${compteurs(X)}
+      ${plein ? `<button class="btn noter" data-a="suivant">${autre}</button><button class="txt large" data-a="valider">${tf('Noter une série de plus')}</button>` : `<button class="btn noter" data-a="valider">${texteNoter()}</button>${n ? `<button class="txt large" data-a="suivant">${autre}</button>` : ''}`}
+      ${mod('plus') ? `<button class="plus" data-a="plus">${E.plus ? tf('Moins d\'options') : tf('Plus d\'options')} <i>${E.plus ? '▴' : '▾'}</i></button>${E.plus ? optionsSaisie(id, X, !!X.cardio, X.barre && !X.cardio ? G.disques(cur.v, U()) : null, null, n) : ''}` : ''}
       ${prFlash ? `<div class="bandeau"><img src="${imgMed('eclair')}" style="width:40px" alt=""><b style="flex:1">${tf('Nouveau record')} : ${esc(nomExo((E.sets.find(s => s.id === prFlash.id) || {}).ex || id))}</b>${mod('amis') ? `<button class="btn or petit" data-a="montrerPR">${tf('Partager')}</button>` : ''}</div>` : ''}
-      ${ordre.length ? `${bilanJour(page)}<div class="cahier">${ordre.map(ex => `<div class="cl"><b>${esc(nomExo(ex))}</b><div class="faits">${page.filter(s => s.ex === ex).map(s => `<button data-modif="${s.id}" class="${s.pr ? 'pr' : ''} ${s.ech ? 'ech' : ''}">${texteSerie(s)}</button>`).join('')}</div></div>`).join('')}</div>` : `${jourVu ? `<p class="vide-page sub">${tf('Rien de noté ce jour-là.')}</p>` : ''}`}
-      ${jourVu ? '' : (id ? '' : moiVue()) + prochainVue()}`;
+      ${faits.length ? lignesCahier(page, [id]) : ''}${jourVu ? '' : progresExo(id)}`;
   }
   function ouvrirCal() { fenetre(`<div class="entete"><div class="titre" style="text-align:left">${tf('Mon journal')}</div><button class="btn plat petit" onclick="GS.fermer()">${tf('Fermer')}</button></div><div id="calJ">${calendrier()}</div>`); }
 
@@ -1742,7 +1900,7 @@ tapis:quad isch/moll fess|course:quad isch/moll fess|velo:quad/isch moll|escalie
     e.innerHTML = `${haut}${record}
       <div class="lbl">${tf('Exercice')}</div><button class="deroule" data-a="changer"><img src="${imgExo(id)}" alt=""><span>${esc(nomExo(id))}</span><i>▾</i></button>
       <div class="infos">${pi ? `<div><span class="sub">${tf('Prévu')}</span><b>${textePresc(pi.it, pi.p)}</b></div>` : ''}${der.length && !cardio ? `<div><span class="sub">${tf('Dernière fois')}</span><b>${X.sanspoids || (X.pdc && !der[0].kg) ? '' : poids(Math.max(...der.map(s => s.kg))) + ' × '}${der.slice(0, 6).map(s => s.reps).join(', ')}</b></div>` : ''}</div>
-      ${barreVue(id, X)}${compteurs(X)}
+      <div id="zoneBarre">${barreVue(id, X)}</div>${compteurs(X)}
       <button class="btn noter" data-a="valider">${cur.ech ? tf('Noter l\'échauffement') : pi && n < pi.p.s ? tf('Noter la série {a} sur {b}', { a: n + 1, b: pi.p.s }) : tf('Noter la série')}</button>
       ${mod('plus') || P ? `<button class="plus" data-a="plus">${ouvert ? tf('Moins d\'options') : tf('Plus d\'options')} <i>${ouvert ? '▴' : '▾'}</i></button>` : ''}
       ${ouvert && (mod('plus') || P) ? optionsSaisie(id, X, cardio, dq, pi, n) : ''}
@@ -1807,14 +1965,17 @@ tapis:quad isch/moll fess|course:quad isch/moll fess|velo:quad/isch moll|escalie
     const L = seanceDuJour(); if (!L.length) return toast(tf('Aucune série aujourd\'hui.'));
     const avant = G.stats(Object.assign({}, E, { sets: E.sets.filter(s => !L.includes(s)) }), maint());
     const duree = Math.max(1, Math.round((L[L.length - 1].t - L[0].t) / 60000)), ton = L.reduce((t, s) => t + (G.exo(s.ex).cardio ? 0 : (s.kg + (G.exo(s.ex).pdc ? E.calib.pc : 0)) * s.reps), 0);
-    const prs = L.filter(s => s.pr), xp = ST.xp - avant.xp;
-    E.soc.bilans = (E.soc.bilans || 0) + (E.bilanJour === G.jour(maint()) ? 0 : 1); E.bilanJour = G.jour(maint()); E.file.reprise = null; exoCourant = null; cur = null; prFlash = null; E.finiLe = G.jour(maint()); avancerProgramme(); sauver(); verifierExploits();
+    const prs = L.filter(s => s.pr), xp = ST.xp - avant.xp, ordreB = [...new Set(L.map(s => s.ex))]; E.parcours = null;
+    E.soc.bilans = (E.soc.bilans || 0) + (E.bilanJour === G.jour(maint()) ? 0 : 1); E.bilanJour = G.jour(maint()); E.file.reprise = null; exoCourant = null; cur = null; prFlash = null; E.finiLe = G.jour(maint()); avancerProgramme(); sauver(); verifierExploits(true);
+    const gagnes = G.EXPLOITS.filter(x => E.exploits[x.id] && G.jour(E.exploits[x.id]) === G.jour(maint())), N = ordreB.map(ex => [ex, cibleDe(ex, true)]).filter(x => x[1]);
     fenetre(`<div style="text-align:center"><img src="${corps(E.calib.sexe, ST.pal.p)}" style="height:160px" alt=""><div class="titre">${tf('Séance terminée')}</div><div class="or">${esc(nomPalier(ST.pal.p, ST.pal.n))}</div></div>
       <div class="rang3" style="margin:12px 0"><div class="carte stat"><div class="lbl">${tf('Séries')}</div><div class="v">${L.length}</div></div><div class="carte stat"><div class="lbl">${tf('Durée')}</div><div class="v">${duree}</div><div class="u">min</div></div><div class="carte stat"><div class="lbl">XP</div><div class="v cy">+${nf(xp)}</div></div></div>
       <div class="carte fun"><img src="${imgMed(G.comparer(Math.max(ton, 1)).c.img)}" alt=""><div><div class="lbl">${tf('Soulevé aujourd\'hui')}</div><div class="moyen">${poids(ton, 0)}</div><div class="pt cy">${esc(phraseCompar(ton))}</div></div></div>
-      ${prs.length ? `<div class="carte"><div class="lbl">${tf('Records')}</div>${prs.map(s => `<div class="pt" style="margin-top:6px">⚡ ${esc(nomExo(s.ex))} : ${poids(s.kg)} × ${s.reps}</div>`).join('')}</div>` : ''}
+      ${gagnes.length ? `<div class="st">${tf('Gagné aujourd\'hui')}</div><div class="meds">${gagnes.slice(0, 6).map(x => `<button class="med ok" data-exp="${x.id}"><img src="${imgMed(x.img)}" alt="">${esc(titreEx(x))}</button>`).join('')}</div>` : ''}
+      ${prs.length ? `<div class="st">${tf('Records')}</div><div class="carte">${prs.map(s => `<div class="jl"><span>${esc(nomExo(s.ex))}</span><span class="or">${poids(s.kg)} × ${s.reps}</span></div>`).join('')}</div>` : ''}
+      ${N.length && !PR() ? `<div class="st">${tf('Ta cible la prochaine fois')}</div><div class="carte">${N.map(([ex, c]) => `<div class="jl"><span>${esc(nomExo(ex))}</span><span>${texteCharge(ex, c.kg, c.reps)}</span></div>`).join('')}</div>` : ''}
       <button class="btn or" style="margin-top:12px" data-a="partagerSet" data-set="${(prs[prs.length - 1] || L[L.length - 1]).id}">${tf('Partager une image')}</button>
-      <button class="btn plat" style="margin-top:8px" onclick="GS.fermer();GS.aller('accueil')">${tf('Fermer')}</button>`);
+      <button class="btn plat" style="margin-top:8px" onclick="GS.fermer()">${tf('Fermer')}</button>`);
     vib([20, 40, 20]); (onglet === 'plan' ? plan : seance)();
   }
   // image à partager (Instagram…) : fond, corps-hologramme, record
@@ -1826,12 +1987,12 @@ tapis:quad isch/moll fess|course:quad isch/moll fess|velo:quad/isch moll|escalie
     g.fillStyle = '#050608'; g.fillRect(0, 0, W, H); if (fond) { const k = Math.max(W / fond.width, H / fond.height); g.globalAlpha = 0.7; g.drawImage(fond, (W - fond.width * k) / 2, (H - fond.height * k) / 2, fond.width * k, fond.height * k); g.globalAlpha = 1; }
     if (corpsI) { const h = 760, w = corpsI.width * h / corpsI.height; g.shadowColor = ST.pal.p >= 5 ? '#f2c54b' : '#5fe3ff'; g.shadowBlur = 50; g.drawImage(corpsI, (W - w) / 2, 150, w, h); g.shadowBlur = 0; }
     if (logo) { const w = 300, h = logo.height * w / logo.width; g.drawImage(logo, (W - w) / 2, 24, w, h); }
-    g.textAlign = 'center'; g.fillStyle = '#ffdf8a'; g.font = '700 72px Rajdhani, sans-serif'; g.fillText(nomPalier(ST.pal.p, ST.pal.n).toUpperCase(), W / 2, 990);
-    g.fillStyle = '#e9f2f7'; g.font = '700 84px Rajdhani, sans-serif';
+    g.textAlign = 'center'; g.fillStyle = '#ffdf8a'; g.font = '700 72px "Barlow Condensed", sans-serif'; g.fillText(nomPalier(ST.pal.p, ST.pal.n).toUpperCase(), W / 2, 990);
+    g.fillStyle = '#e9f2f7'; g.font = '700 84px "Barlow Condensed", sans-serif';
     const ligne = s ? (G.exo(s.ex).cardio ? nomExo(s.ex) + ' · ' + s.reps + ' min' : nomExo(s.ex) + ' · ' + nf(aff(s.kg), 1) + ' ' + U() + ' × ' + s.reps) : '';
-    g.fillText(ligne, W / 2, 1100); g.fillStyle = '#5fe3ff'; g.font = '600 52px Rajdhani, sans-serif';
+    g.fillText(ligne, W / 2, 1100); g.fillStyle = '#5fe3ff'; g.font = '600 52px "Barlow Condensed", sans-serif';
     g.fillText(s && s.pr ? T('Nouveau record') : T('Soulevé en tout') + ' : ' + poids(ST.tonnage, 0), W / 2, 1180);
-    g.fillStyle = '#8fa3b3'; g.font = '500 40px Rajdhani, sans-serif'; g.fillText('@' + E.calib.pseudo + ' · Liftgod', W / 2, 1290);
+    g.fillStyle = '#8fa3b3'; g.font = '500 40px "Barlow Condensed", sans-serif'; g.fillText('@' + E.calib.pseudo + ' · Liftgod', W / 2, 1290);
     const blob = await new Promise(ok => c.toBlob(ok, 'image/jpeg', 0.9)), url = URL.createObjectURL(blob);
     E.soc.partages = (E.soc.partages || 0) + 1; sauver(); verifierExploits();
     const f = new File([blob], 'liftgod.jpg', { type: 'image/jpeg' });
@@ -2408,6 +2569,7 @@ tapis:quad isch/moll fess|course:quad isch/moll fess|velo:quad/isch moll|escalie
         <div class="lbl">${tf('Poids du corps')} (${U()})</div><div style="display:flex;gap:8px;margin:6px 0 14px"><input id="pPc" type="number" inputmode="decimal" step="0.1" value="${nf(aff(c.pc), 1).replace(/\s/g, '').replace(',', '.')}"><button class="btn petit" data-a="pc">${tf('Mettre à jour')}</button></div>
         <div class="rang2"><div><div class="lbl">${tf('Unité')}</div><div class="chips" style="margin-top:6px">${['kg', 'lb'].map(u => `<button class="chip ${U() === u ? 'on' : ''}" data-unite="${u}">${u}</button>`).join('')}</div></div>
         <div><div class="lbl">${tf('Ton corps')}</div><div class="chips" style="margin-top:6px">${[['m', 'Homme'], ['f', 'Femme']].map(([v, l]) => `<button class="chip ${c.sexe === v ? 'on' : ''}" data-sexe="${v}">${tf(l)}</button>`).join('')}</div></div></div>
+        <button class="btn plat" style="margin-top:14px" data-a="plaques">${tf('Les plaques de ton gym')}</button>
         <div class="lbl" style="margin-top:14px">${tf('Langue')}</div><select id="pLangue" style="margin-top:6px">${(window.BFB_LANGUES || [['fr', 'Français']]).map(([k, n]) => `<option value="${k}" ${k === window.BFB_LANGUE ? 'selected' : ''}>${n}</option>`).join('')}</select>
       </div>
       <div class="st">${tf('Ajouter des fonctions')}</div><p class="sub" style="margin:-4px 0 10px">${tf('Le journal marche sans elles. Allume seulement ce que tu veux.')}</p>
@@ -2582,12 +2744,12 @@ tapis:quad isch/moll fess|course:quad isch/moll fess|velo:quad/isch moll|escalie
   // ============================================================ actions (un seul écouteur)
   document.addEventListener('click', async ev => {
     if (!E.calib || !ev.target.closest('#ecran,#fenetre')) return;
-    const b = ev.target.closest('[data-a],[data-ex],[data-prog],[data-per],[data-exp],[data-unite],[data-repos],[data-chrono],[data-sexe],[data-tri],[data-profil],[data-react],[data-signaler],[data-voir],[data-vue],[data-accepter],[data-refuser],[data-comm],[data-ouvcom],[data-effcom],[data-sigcom],[data-public],[data-cat],[data-rapide],[data-rpe],[data-modif],[data-plaque],[data-sem],[data-mod],[data-obj],[data-muscle],[data-clieu],[data-fiche],[data-ajprog],[data-mois],[data-jour],[data-plrempl],[data-plgo],[data-ploub],[data-plq],[data-plit],[data-pladd],[data-pldel],[data-plup],[data-pljdel],[data-plrep]');
+    const b = ev.target.closest('[data-a],[data-ex],[data-prog],[data-per],[data-exp],[data-unite],[data-repos],[data-chrono],[data-sexe],[data-tri],[data-profil],[data-react],[data-signaler],[data-voir],[data-vue],[data-accepter],[data-refuser],[data-comm],[data-ouvcom],[data-effcom],[data-sigcom],[data-public],[data-cat],[data-rapide],[data-rpe],[data-modif],[data-plaque],[data-sem],[data-depart],[data-va],[data-gymu],[data-mod],[data-obj],[data-muscle],[data-clieu],[data-fiche],[data-ajprog],[data-mois],[data-jour],[data-plrempl],[data-plgo],[data-ploub],[data-plq],[data-plit],[data-pladd],[data-pldel],[data-plup],[data-pljdel],[data-plrep]');
     if (!b) return;
     const d = b.dataset;
     if ((d.a && d.a.startsWith('pl') || d.plgo != null || d.ploub != null || d.plq || d.plit || d.pladd != null || d.pldel || d.plup || d.pljdel != null || d.plrep != null) && actionPlan(d.a, d)) return;
     if (d.sem != null) { jourVu = Math.max(0, +d.sem); return seance(); }
-    if (d.plaque) { cur.v = arrondi(Math.max(cur.v, U() === 'lb' ? 45 : 20) + 2 * +d.plaque); vib(12); return seance(); }
+    if (d.plaque) { const v = arrondi(Math.max(cur.v, maBarre(U())) + 2 * +d.plaque); if (versKg(v) > MAXKG) return toast(tf('Personne n\'a jamais soulevé ça. Pas encore.')); cur.v = v; vib(12); return seance(); }
     if (d.mod) return basculer(d.mod);
     if (d.muscle) return choisirMuscle(d.muscle);
     if (d.clieu) { corpsLieu = d.clieu; return ecranCorps(); }
@@ -2606,6 +2768,7 @@ tapis:quad isch/moll fess|course:quad isch/moll fess|velo:quad/isch moll|escalie
     if (d.prog) { exoProg = d.prog; return progres(); }
     if (d.per !== undefined) { periode = +d.per; return progres(); }
     if (d.exp) { const x = G.EXPLOITS.find(y => y.id === d.exp), ok = E.exploits[x.id]; return fenetre(`<div style="text-align:center"><img src="${imgMed(x.img)}" style="width:150px;${ok ? '' : 'filter:grayscale(1) brightness(.35)'}"><div class="titre">${esc(titreEx(x))}</div><p class="explique">${ok ? esc(texteEx(x)) : tf('Pas encore gagné. Continue.')}</p>${ok ? `<p class="sub pt">${new Date(ok).toLocaleDateString()}</p>` : ''}${x.pro ? '<p class="or pt">' + tf('Exploit réservé aux membres Enhanced') + '</p>' : ''}<button class="btn plat" onclick="GS.fermer()">${tf('Fermer')}</button></div>`); }
+    if (d.unite && !E.calib) return;
     if (d.unite) { E.calib.unite = d.unite; cur = null; sauver(); return profil(); }
     if (d.repos) { E.calib.repos = +d.repos; sauver(); recalc(); sync(); return profil(); }
     if (d.chrono) { E.repos = +d.chrono; sauver(); return profil(); }
@@ -2627,6 +2790,13 @@ tapis:quad isch/moll fess|course:quad isch/moll fess|velo:quad/isch moll|escalie
     if (a === 'changer') return menuExos();
     if (a === 'allumeProg') { E.mods = E.mods || {}; E.mods.prog = true; exoCourant = null; cur = null; sauver(); return aller('plan'); }
     if (a === 'moi') return aller('accueil');
+    if (d.depart) return commencer(d.depart);
+    if (d.va) return ouvrirExo(d.va);
+    if (d.gymu) { changerUnite(d.gymu); return seance(); }
+    if (a === 'plaques') return fenPlaques();
+    if (a === 'retourJour') { exoCourant = null; cur = null; prFlash = null; seance(); return $('#ecran').scrollTo({ top: 0, behavior: 'instant' }); }
+    if (a === 'suivant') { const x = suivantDe(exoCourant); return x ? ouvrirExo(x) : fenSuite(); }
+    if (a === 'cible') { const c = cibleDe(exoCourant); if (c) { cur.v = G.exo(exoCourant).sanspoids ? 0 : arrondi(aff(c.kg)); cur.reps = c.reps; vib(12); } return seance(); }
     if (a === 'allumeAmis') return basculer('amis');
     if (a === 'plaqueMoins') { const D = G.disques(cur.v, U()); if (D && D.L.length) { cur.v = arrondi(cur.v - 2 * D.L[D.L.length - 1]); vib(8); seance(); } return; }
     if (a === 'jourAvant') { jourVu++; return seance(); }
@@ -2677,7 +2847,7 @@ tapis:quad isch/moll fess|course:quad isch/moll fess|velo:quad/isch moll|escalie
     const val = mode === 'poids' ? cur.v : mode === 'km' ? (cur.km || 0) : cur.reps;
     fenetre(`<div class="titre">${titre}</div><input id="fVal" type="number" inputmode="${mode === 'reps' ? 'numeric' : 'decimal'}" value="${val}" style="font-size:36px;text-align:center"><button class="btn" style="margin-top:12px" id="okVal">${tf('OK')}</button>`);
     const i = $('#fVal'); setTimeout(() => { i.focus(); i.select(); }, 50);
-    const ok = () => { const v = parseFloat(String(i.value).replace(',', '.')); if (isFinite(v)) { if (mode === 'poids') cur.v = Math.max(0, Math.min(aff(1500), Math.round(v * 100) / 100)); else if (mode === 'km') cur.km = Math.max(0, Math.min(500, Math.round(v * 10) / 10)); else cur.reps = Math.max(1, Math.min(300, Math.round(v))); } fermer(); seance(); };
+    const ok = () => { const v = parseFloat(String(i.value).replace(',', '.')); if (isFinite(v)) { if (mode === 'poids') cur.v = Math.max(0, Math.min(aff(G.exo(exoCourant).barre ? MAXKG : 1000), Math.round(v * 100) / 100)); else if (mode === 'km') cur.km = Math.max(0, Math.min(500, Math.round(v * 10) / 10)); else cur.reps = Math.max(1, Math.min(300, Math.round(v))); } fermer(); seance(); };
     $('#okVal').onclick = ok; i.onkeydown = e => { if (e.key === 'Enter') ok(); };
   }
 
